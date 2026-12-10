@@ -1,0 +1,2 @@
+# ENTORYX ads.txt — authorized sellers for entoryx.bond
+google.com, pub-4955491745019521, DIRECT, f08c47fec0942fa0
