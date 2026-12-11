@@ -272,6 +272,10 @@ var AD_SLOTS = {
       }).join("") : '<div class="nores">No results for &ldquo;' + esc(qRaw) + '&rdquo; in the indexed catalogue. Check the spelling, or browse the Movies, Series, Music and Celebrities sections.</div>';
     }
     sInput.addEventListener("input", function () { runSearch(false); });
+    try {
+      var q0 = new URLSearchParams(window.location.search).get("q");
+      if (q0) { sInput.value = q0; runSearch(false); }
+    } catch (e) { /* older browser: manual typing still works */ }
     var form = document.getElementById("search-form");
     if (form) form.addEventListener("submit", function (ev) { ev.preventDefault(); runSearch(true); });
   }

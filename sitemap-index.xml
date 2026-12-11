@@ -45,14 +45,6 @@
     <lastmod>2026-12-11</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://music.entoryx.bond/sitemap.xml</loc>
-    <lastmod>2026-12-11</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://awards.entoryx.bond/sitemap.xml</loc>
-    <lastmod>2026-12-11</lastmod>
-  </sitemap>
-  <sitemap>
     <loc>https://people.entoryx.bond/sitemap.xml</loc>
     <lastmod>2026-12-11</lastmod>
   </sitemap>
@@ -114,6 +106,14 @@
   </sitemap>
   <sitemap>
     <loc>https://people16.entoryx.bond/sitemap.xml</loc>
+    <lastmod>2026-12-11</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://music.entoryx.bond/sitemap.xml</loc>
+    <lastmod>2026-12-11</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://awards.entoryx.bond/sitemap.xml</loc>
     <lastmod>2026-12-11</lastmod>
   </sitemap>
 </sitemapindex>
