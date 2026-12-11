@@ -34,12 +34,14 @@ var AD_SLOTS = {
     document.head.appendChild(s);
     slots.forEach(function (el) {
       var slotId = AD_SLOTS[el.getAttribute("data-ad-slot")] || "";
+      if (!slotId) { el.style.display = "none"; return; }  // no unit yet: stay hidden, no empty box
       el.innerHTML = "";
+      el.classList.add("ad-live");
       var ins = document.createElement("ins");
       ins.className = "adsbygoogle";
       ins.style.display = "block";
       ins.setAttribute("data-ad-client", "ca-" + ADSENSE_PUBLISHER_ID);
-      if (slotId) ins.setAttribute("data-ad-slot", slotId);
+      ins.setAttribute("data-ad-slot", slotId);
       ins.setAttribute("data-ad-format", "auto");
       ins.setAttribute("data-full-width-responsive", "true");
       el.appendChild(ins);

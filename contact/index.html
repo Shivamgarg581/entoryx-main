@@ -23,31 +23,57 @@
 <div class="ad" data-ad-slot="leaderboard" role="complementary" aria-label="Advertisement">Advertisement<small>Ad slot · leaderboard</small></div>
 <h1>Contact ENTORYX</h1>
 <p>Questions about the site, a correction to a record, a licensing or rights
-question about an image, or a privacy request — send a message below and it
-goes directly to the site owner.</p>
+question about an image, or a privacy request — write to the site owner at
+<a href="mailto:Shivgarg597@gmail.com">Shivgarg597@gmail.com</a>, or use the
+form below: it opens your own email app with the message ready to send. No
+account is needed and nothing is stored on this site.</p>
 <h2>Before you write</h2>
 <ul class="plain">
 <li><b>Corrections:</b> include the page address (for example the film or person
 page) and the source for the corrected figure or fact — records are only changed
-against a checkable source.</li>
-<li><b>Rights holders:</b> if you believe an image or text on this site is yours
-and is used without the right licence, tell us the page and the work; verified
-requests are acted on promptly.</li>
+against a checkable source, and figures are never silently edited.</li>
+<li><b>Rights holders / takedown:</b> if you believe an image or text on this
+site is yours and is used without the right licence, tell us the page address,
+the work concerned, and how to reach you; verified requests are acted on
+promptly.</li>
 <li><b>Privacy:</b> requests about your information are handled as described in
-the Privacy Policy.</li>
+the <a href="/privacy">Privacy Policy</a>.</li>
+<li><b>Business enquiries:</b> partnerships, data licensing and press questions
+are welcome at the same address; please say who you are and what you propose.
+ENTORYX does not sell placement, rankings or reviews in the catalogue.</li>
 </ul>
 <h2>Send a message</h2>
-<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="sform" style="flex-direction:column;align-items:stretch;gap:10px">
-<input type="hidden" name="form-name" value="contact">
-<p style="display:none"><label>Leave this field empty: <input name="bot-field"></label></p>
-<label>Your name<br><input type="text" name="name" required style="width:100%"></label>
-<label>Your email<br><input type="email" name="email" required style="width:100%"></label>
-<label>Message<br><textarea name="message" rows="6" required style="width:100%"></textarea></label>
-<button class="btn pri" type="submit">Send message</button>
+<form id="contact-form" class="sform" style="flex-direction:column;align-items:stretch;gap:10px">
+<label>Your name<br><input type="text" id="cf-name" required style="width:100%"></label>
+<label>Subject<br>
+<select id="cf-topic" style="width:100%">
+<option>Correction to a record</option>
+<option>Rights / takedown request</option>
+<option>Privacy request</option>
+<option>Business enquiry</option>
+<option>Other question</option>
+</select></label>
+<label>Message<br><textarea id="cf-message" rows="6" required style="width:100%"
+placeholder="Include the page address if your message is about a specific film, person or record."></textarea></label>
+<button class="btn pri" type="submit">Open email app to send</button>
 </form>
-<p class="meta">The name, email and message you enter are used only to read and
-reply to your message, as described in the Privacy Policy.</p>
-
+<script>
+document.getElementById("contact-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = document.getElementById("cf-name").value.trim();
+  var topic = document.getElementById("cf-topic").value;
+  var msg = document.getElementById("cf-message").value.trim();
+  var subject = "[ENTORYX] " + topic;
+  var body = msg + "\n\n— " + name;
+  window.location.href = "mailto:Shivgarg597@gmail.com?subject=" +
+    encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+});
+</script>
+<p class="meta">The form does not send anything by itself: it composes an email
+in your own mail app, addressed to Shivgarg597@gmail.com. Your name and message
+are used only to read and reply to you, as described in the
+<a href="/privacy">Privacy Policy</a>. Prefer to write directly? Email
+<a href="mailto:Shivgarg597@gmail.com">Shivgarg597@gmail.com</a>.</p>
 <div class="ad" data-ad-slot="footer" role="complementary" aria-label="Advertisement">Advertisement<small>Ad slot · footer</small></div>
 <footer class="site">
 <div class="frow"><span class="fl">ENT<b>ORYX</b></span></div>
