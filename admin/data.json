@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T05:25:59",
+ "generated": "2026-12-13T08:02:42",
  "brand": "ENTORYX",
  "catalogue": [
   {
@@ -146,8 +146,8 @@
   },
   {
    "item": "Artwork held: GODL/GFDL rows awaiting owner ratification",
-   "count": 445,
-   "source": "tier2-work reports (71+374)"
+   "count": 1094,
+   "source": "tier2 445 + staging3 649 held candidate rows; owner ratification pending"
   },
   {
    "item": "MusicBrainz labels review items awaiting owner",
@@ -264,12 +264,17 @@
    "date": "2026-12-13",
    "event": "Dashboard snapshot: movies 173,677, people 312,873",
    "source": "admin-dashboard/data.json"
+  },
+  {
+   "date": "2026-12-13",
+   "event": "People photos: +46,250 licence-verified Commons photos merged (staging3); real-photo coverage 69,612->115,862 of 312,873 (37.0%)",
+   "source": "people-photo-merge/"
   }
  ],
  "pending": [
   "Tier-4 OTT expansion deploy (in flight)",
-  "People photo harvest staging3 census \u2192 merge wave",
-  "Wikidata year/title recovery (~20,650 held films) \u2192 merge + deploy",
+  "People photo harvest staging3 census → merge wave",
+  "Wikidata year/title recovery (~20,650 held films) → merge + deploy",
   "News engine + GDELT first deploy, then daily 06:00 IST schedule",
   "MusicBrainz merge resume at chunk mb-artists-m-0317",
   "AdSense: Auto ads + EEA consent after approval (owner tap)",
@@ -438,11 +443,14 @@
   },
   "designed_cards_v2": 380228,
   "people_total": 312873,
-  "people_with_photo": 19526,
+  "people_with_photo": 115862,
   "people_photo_targets_staging3": 224772,
-  "held_godl_gfdl": 445,
-  "source": "artwork-expansion/analysis.json; tier2-work/cards-v2-work/progress.json; artwork-expansion/staging3/target_stats.json",
-  "note": "Every public record shows real lawful artwork or its own designed card; real-photo coverage is the gap staging3 targets."
+  "held_godl_gfdl": 1094,
+  "source": "people-photo-merge/merge-stats.json 2026-12-13 (card-file census before; +46,250 merged, 293 depiction rejections to card)",
+  "note": "Every public record shows real lawful artwork or its own designed card; real-photo coverage is the gap staging3 targets.",
+  "people_photo_coverage_pct": 37.0,
+  "people_with_photo_before_staging3": 69612,
+  "people_photos_merged_staging3": 46250
  },
  "upcoming": {
   "summary": {
@@ -520,7 +528,7 @@
     "directors": 1
    },
    {
-    "title": "Roxette \u2013 Live in Sydney 1991",
+    "title": "Roxette – Live in Sydney 1991",
     "releaseDate": "2026-12-17",
     "datePrecision": "day",
     "qid": "Q142138264",
@@ -528,7 +536,7 @@
     "directors": 1
    },
    {
-    "title": "Santa\u2019s Workshop",
+    "title": "Santa’s Workshop",
     "releaseDate": "2026-12-17",
     "datePrecision": "day",
     "qid": "Q142085731",
@@ -576,7 +584,7 @@
     "directors": 1
    },
    {
-    "title": "Com\u00e9die-Fran\u00e7aise",
+    "title": "Comédie-Française",
     "releaseDate": "2026-12-24",
     "datePrecision": "day",
     "qid": "Q138748970",
@@ -672,7 +680,7 @@
     "directors": 1
    },
    {
-    "title": "H\u00f6sten med G\u00f6ran",
+    "title": "Hösten med Göran",
     "releaseDate": "2026-12-25",
     "datePrecision": "day",
     "qid": "Q136483523",
@@ -696,7 +704,7 @@
     "directors": 1
    },
    {
-    "title": "Non, tu exag\u00e8res",
+    "title": "Non, tu exagères",
     "releaseDate": "2026-12-27",
     "datePrecision": "day",
     "qid": "Q140249809",
@@ -720,7 +728,7 @@
     "directors": 1
    }
   ],
-  "state": "staged only \u2014 NOT imported, NOT public",
+  "state": "staged only — NOT imported, NOT public",
   "source": "upcoming-wave/staging/upcoming_films.json + summary.json"
  },
  "hosting": {
@@ -975,7 +983,7 @@
    "manifest_bytes_2026_12_08": 6827717963
   },
   "cap": "GitHub Pages: 1 GB published site per package; 100 GB/month soft bandwidth per site",
-  "bandwidth_note": "Detail view \u224831\u201348 KB uncompressed (HTML sample + ~11.1 KB card, CSS cached); 100 GB \u2248 2.0M views/mo/site at 50 KB. Risk: main/assets/search-index.js 3.86 MB. See production-audit/scalability.md \u00a72.",
+  "bandwidth_note": "Detail view ≈31–48 KB uncompressed (HTML sample + ~11.1 KB card, CSS cached); 100 GB ≈ 2.0M views/mo/site at 50 KB. Risk: main/assets/search-index.js 3.86 MB. See production-audit/scalability.md §2.",
   "source": "production-audit/storage.json (du -sm 2026-12-13)"
  },
  "seo": {
@@ -984,7 +992,7 @@
     "metric": "GSC discovered pages (all sections)",
     "value": 512935,
     "as_of": "2026-12-12",
-    "source": "growth log / owner GSC (discovered \u2260 indexed)"
+    "source": "growth log / owner GSC (discovered ≠ indexed)"
    },
    {
     "metric": "Impressions / 24h (main)",
@@ -1014,7 +1022,7 @@
     "metric": "Google-indexed pages",
     "value": null,
     "as_of": null,
-    "source": "UNKNOWN \u2014 no GSC API authorised; owner manual entry below"
+    "source": "UNKNOWN — no GSC API authorised; owner manual entry below"
    }
   ],
   "manual_fields": [
