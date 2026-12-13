@@ -1,0 +1,1124 @@
+{
+ "generated": "2026-12-13T05:25:59",
+ "brand": "ENTORYX",
+ "catalogue": [
+  {
+   "category": "Movies",
+   "count": 173677,
+   "source": "backups/2026-12-08/movies.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Series",
+   "count": 11889,
+   "source": "backups/2026-12-08/series.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Seasons",
+   "count": 22798,
+   "source": "backups/2026-12-08/seasons.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Episodes",
+   "count": 113976,
+   "source": "backups/2026-12-08/episodes.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "People",
+   "count": 312873,
+   "source": "backups/2026-12-08/people.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Movie credits",
+   "count": 964321,
+   "source": "backups/2026-12-08/credits.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Series credits",
+   "count": 45947,
+   "source": "backups/2026-12-08/series_credits.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Songs",
+   "count": 3430,
+   "source": "backups/2026-12-08/songs.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Albums",
+   "count": 420,
+   "source": "backups/2026-12-08/albums.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Music artists (pre-MusicBrainz merge)",
+   "count": 911,
+   "source": "backups/2026-12-08/music_artists.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Song credits",
+   "count": 6022,
+   "source": "backups/2026-12-08/song_credits.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Award wins",
+   "count": 27752,
+   "source": "backups/2026-12-08/award_wins.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Award categories",
+   "count": 6114,
+   "source": "backups/2026-12-08/award_categories.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Award ceremonies",
+   "count": 1241,
+   "source": "backups/2026-12-08/award_ceremonies.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "External IDs",
+   "count": 696112,
+   "source": "backups/2026-12-08/external_ids.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Media assets",
+   "count": 25538,
+   "source": "backups/2026-12-08/media_assets.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Synopses",
+   "count": 3188,
+   "source": "backups/2026-12-08/movie_synopses.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Filming locations",
+   "count": 2098,
+   "source": "backups/2026-12-08/movie_filming_locations.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Review queue",
+   "count": 15947,
+   "source": "backups/2026-12-08/review_queue.jsonl",
+   "as_of": "2026-12-08"
+  },
+  {
+   "category": "Import staging rows",
+   "count": 574468,
+   "source": "backups/2026-12-08/import_staging.jsonl",
+   "as_of": "2026-12-08"
+  }
+ ],
+ "held": [
+  {
+   "item": "Movies merge-ready (staged)",
+   "count": 67,
+   "source": "movie-news-wave/staging-movies/build_summary.json"
+  },
+  {
+   "item": "Movies held: no year",
+   "count": 3536,
+   "source": "movie-news-wave/staging-movies/build_summary.json"
+  },
+  {
+   "item": "Movies held: title+year conflict (review)",
+   "count": 147,
+   "source": "movie-news-wave/staging-movies/build_summary.json"
+  },
+  {
+   "item": "Movies held: no English title (pending store)",
+   "count": 17114,
+   "source": "movie-news-wave/REPORT.md (2026-12-13)"
+  },
+  {
+   "item": "Artwork held: GODL/GFDL rows awaiting owner ratification",
+   "count": 445,
+   "source": "tier2-work reports (71+374)"
+  },
+  {
+   "item": "MusicBrainz labels review items awaiting owner",
+   "count": 40,
+   "source": "mb-merge/ (mb-labels-0010)"
+  }
+ ],
+ "news": {
+  "sample_days": [
+   {
+    "file": "stories-2026-12-13.json",
+    "stories": 11,
+    "generated": "2026-12-13"
+   },
+   {
+    "file": "stories-2026-12-14.json",
+    "stories": 15,
+    "generated": "2026-12-13"
+   }
+  ],
+  "simulated_daily_yield_avg": 14.2,
+  "yield_source": "movie-news-wave/REPORT.md (427 stories / 30 simulated days)",
+  "engine": "movie-news-wave/news_engine.py",
+  "gdelt_status": "owner-approved 2026-12-13; integration in staging (movie-news-wave/APPROVALS.md)"
+ },
+ "sources": [
+  {
+   "source": "Wikidata",
+   "licence": "CC0",
+   "status": "approved; recovery wave in staging",
+   "evidence": "movie-news-wave/APPROVALS.md"
+  },
+  {
+   "source": "GDELT headlines",
+   "licence": "free commercial, citation+link",
+   "status": "approved; integration in staging",
+   "evidence": "movie-news-wave/APPROVALS.md"
+  },
+  {
+   "source": "Wikimedia Commons",
+   "licence": "per-file licence",
+   "status": "active; staging3 census in progress",
+   "evidence": "artwork-expansion/staging3/"
+  },
+  {
+   "source": "MusicBrainz (CC0 core)",
+   "licence": "CC0 dumps",
+   "status": "merge paused at chunk mb-artists-m-0317 (staged, unmerged); live artists 316,911",
+   "evidence": "mb-merge/merge_progress.json"
+  },
+  {
+   "source": "TVmaze (data only)",
+   "licence": "CC BY-SA, images excluded",
+   "status": "merged: 113,976 episodes; refresh paused",
+   "evidence": "backups/2026-12-08/episodes.jsonl"
+  },
+  {
+   "source": "Discogs",
+   "licence": "CC0 dumps only",
+   "status": "importer tested; no download yet",
+   "evidence": "discogs/"
+  },
+  {
+   "source": "Podcast Index",
+   "licence": "MIT-stated dump",
+   "status": "importer tested; no download yet",
+   "evidence": "podcasts/"
+  },
+  {
+   "source": "Open Library",
+   "licence": "metadata only, covers excluded",
+   "status": "importer tested; no download yet",
+   "evidence": "openlibrary/"
+  },
+  {
+   "source": "IGDB",
+   "licence": "partner agreement pending",
+   "status": "waitlisted 2026-12-09; no import until agreement reviewed",
+   "evidence": "global-acquisition/igdb/"
+  }
+ ],
+ "growth": [
+  {
+   "date": "2026-12-08",
+   "event": "Catalogue snapshot: 173,677 movies; 312,873 people; 11,889 series",
+   "source": "backups/2026-12-08/"
+  },
+  {
+   "date": "2026-12-10",
+   "event": "Site live on GitHub Pages, 29 packages, entoryx.bond",
+   "source": "launch-v3/DEPLOY.md"
+  },
+  {
+   "date": "2026-12-11",
+   "event": "Tier-1+Tier-2 SEO deployed; 355,009 designed cards; sitemap 513,402 URLs",
+   "source": "tier2-work/"
+  },
+  {
+   "date": "2026-12-12",
+   "event": "380,228 cards v2 (8 designs) deployed; Search Console 512,935 discovered pages",
+   "source": "tier2-work/cards-v2-work/progress.json"
+  },
+  {
+   "date": "2026-12-13",
+   "event": "642 impressions/24h, first 3 clicks, avg position 9.1 (main section)",
+   "source": "owner Search Console export 2026-12-13"
+  },
+  {
+   "date": "2026-12-13",
+   "event": "Wikidata recovery + GDELT approved by owner; news engine sample 26 headlines",
+   "source": "movie-news-wave/APPROVALS.md"
+  },
+  {
+   "date": "2026-12-13",
+   "event": "Dashboard snapshot: movies 173,677, people 312,873",
+   "source": "admin-dashboard/data.json"
+  }
+ ],
+ "pending": [
+  "Tier-4 OTT expansion deploy (in flight)",
+  "People photo harvest staging3 census \u2192 merge wave",
+  "Wikidata year/title recovery (~20,650 held films) \u2192 merge + deploy",
+  "News engine + GDELT first deploy, then daily 06:00 IST schedule",
+  "MusicBrainz merge resume at chunk mb-artists-m-0317",
+  "AdSense: Auto ads + EEA consent after approval (owner tap)",
+  "GODL/GFDL 445 artwork ratification (owner decision)",
+  "IGDB agreement review when it arrives; reply go-ahead (owner)",
+  "Verdict-score definition (owner)"
+ ],
+ "workstreams": [
+  {
+   "name": "Tier-2 artwork cards v2 (8 designs)",
+   "state": "completed",
+   "detail": "380,228 cards across 26 packages",
+   "source": "tier2-work/cards-v2-work/progress.json"
+  },
+  {
+   "name": "Tier-3 canonical/OTT SEO deploy",
+   "state": "completed",
+   "detail": "8 deploy result files",
+   "source": "tier3-work/deploy-results*.json"
+  },
+  {
+   "name": "Tier-4 OTT/thumb deploy",
+   "state": "completed",
+   "detail": "27 packages in deploy results; IndexNow accepted 500635",
+   "source": "tier4-work/deploy-results.json; seo-work/indexnow-results-tier4.json"
+  },
+  {
+   "name": "MusicBrainz artist merge",
+   "state": "paused (staged chunk 0317 unmerged)",
+   "detail": "chunks 316/3061; live artists 316911",
+   "source": "mb-merge/merge_progress.json"
+  },
+  {
+   "name": "Upcoming releases wave",
+   "state": "staged, not deployed",
+   "detail": "386 new films staged of 402 discovered; 4 held",
+   "source": "upcoming-wave/staging/summary.json"
+  },
+  {
+   "name": "Movie-news wave (Wikidata recovery + GDELT)",
+   "state": "staged, not deployed",
+   "detail": "merge-ready 67; held yearless 3536, conflicts 147",
+   "source": "movie-news-wave/staging-movies/build_summary.json"
+  },
+  {
+   "name": "People photo harvest staging3 census",
+   "state": "in progress",
+   "detail": "targets 224772; already has image 19526",
+   "source": "artwork-expansion/staging3/target_stats.json"
+  },
+  {
+   "name": "Downloads wave (Discogs/Podcast/Open Library/Europeana)",
+   "state": "in progress (parallel worker)",
+   "detail": "Discogs dumps 1177.1 MB on disk; Podcast Index dump 786.2 MB on disk; Open Library dumps 2456.8 MB on disk; Europeana harvest 0.0 MB on disk",
+   "source": "admin-dashboard/APPROVALS.md + work/ folders"
+  },
+  {
+   "name": "Scalability audit + dashboard completion",
+   "state": "completed (this snapshot)",
+   "detail": "production-audit/scalability.md; no deploy",
+   "source": "production-audit/storage.json"
+  }
+ ],
+ "import_progress": [
+  {
+   "item": "MusicBrainz artist chunks merged",
+   "done": 316,
+   "total": 3061,
+   "source": "mb-merge/merge_progress.json",
+   "pct": 10.3
+  },
+  {
+   "item": "MusicBrainz labels merged",
+   "done": 3701,
+   "total": 3701,
+   "source": "mb-merge/merge_progress.json (labels COMPLETE)",
+   "pct": 100.0
+  },
+  {
+   "item": "Upcoming films staged (of discovered)",
+   "done": 386,
+   "total": 402,
+   "source": "upcoming-wave/staging/summary.json",
+   "pct": 96.0
+  },
+  {
+   "item": "Cards v2 packages rendered",
+   "done": 26,
+   "total": 29,
+   "source": "tier2-work/cards-v2-work/progress.json (26 of 29 packages carry cards)",
+   "pct": 89.7
+  },
+  {
+   "item": "Tier-4 packages deployed",
+   "done": 27,
+   "total": 29,
+   "source": "tier4-work/deploy-results.json",
+   "pct": 93.1
+  },
+  {
+   "item": "People with real photo (of all people)",
+   "done": 19526,
+   "total": 312873,
+   "source": "artwork-expansion/staging3/target_stats.json",
+   "pct": 6.2
+  }
+ ],
+ "failed": [
+  {
+   "item": "Movies merge-ready (staged)",
+   "count": 67,
+   "source": "movie-news-wave/staging-movies/build_summary.json",
+   "queue_kind": "merge-staged-movies",
+   "retry_action": "Merge staged batch via catalogue importer, then regenerate affected packages under deploy lock",
+   "queue_file": "retry-queue-merge-staged-movies.json"
+  },
+  {
+   "item": "Movies held: no year",
+   "count": 3536,
+   "source": "movie-news-wave/staging-movies/build_summary.json",
+   "queue_kind": "wikidata-year-recovery",
+   "retry_action": "Re-run Wikidata year/title recovery for held QIDs (batches of 50, cached, polite)",
+   "queue_file": "retry-queue-wikidata-year-recovery.json"
+  },
+  {
+   "item": "Movies held: title+year conflict (review)",
+   "count": 147,
+   "source": "movie-news-wave/staging-movies/build_summary.json",
+   "queue_kind": "manual-review",
+   "retry_action": "Owner/worker review queue: resolve title+year conflicts, never auto-merge",
+   "queue_file": "retry-queue-manual-review.json"
+  },
+  {
+   "item": "Movies held: no English title (pending store)",
+   "count": 17114,
+   "source": "movie-news-wave/REPORT.md (2026-12-13)",
+   "queue_kind": "wikidata-title-recovery",
+   "retry_action": "Fetch missing English labels from Wikidata; keep in pending store until titled",
+   "queue_file": "retry-queue-wikidata-title-recovery.json"
+  },
+  {
+   "item": "Artwork held: GODL/GFDL rows awaiting owner ratification",
+   "count": 445,
+   "source": "tier2-work reports (71+374)",
+   "queue_kind": "owner-decision",
+   "retry_action": "Owner ratification required before any use; no automated retry",
+   "queue_file": "retry-queue-owner-decision.json"
+  },
+  {
+   "item": "MusicBrainz labels review items awaiting owner",
+   "count": 40,
+   "source": "mb-merge/ (mb-labels-0010)",
+   "queue_kind": "owner-decision",
+   "retry_action": "Owner review of 40 label items; no automated retry",
+   "queue_file": "retry-queue-owner-decision.json"
+  }
+ ],
+ "image_coverage": {
+  "media_assets_total": 25538,
+  "active_real_artwork": 23989,
+  "rejected": 1549,
+  "active_by_target": {
+   "person": 21507,
+   "movie": 1323,
+   "series": 1159
+  },
+  "designed_cards_v2": 380228,
+  "people_total": 312873,
+  "people_with_photo": 19526,
+  "people_photo_targets_staging3": 224772,
+  "held_godl_gfdl": 445,
+  "source": "artwork-expansion/analysis.json; tier2-work/cards-v2-work/progress.json; artwork-expansion/staging3/target_stats.json",
+  "note": "Every public record shows real lawful artwork or its own designed card; real-photo coverage is the gap staging3 targets."
+ },
+ "upcoming": {
+  "summary": {
+   "films_wikidata": 402,
+   "films_already_catalogue": 12,
+   "films_staged_new": 386,
+   "films_held": 4,
+   "by_precision": {
+    "day": 242,
+    "year": 135,
+    "month": 9
+   },
+   "by_year": {
+    "2026": 32,
+    "2027": 303,
+    "2028": 41,
+    "2029": 8,
+    "2030": 1,
+    "2031": 1
+   },
+   "with_cast": 235,
+   "with_director": 329,
+   "with_production": 115,
+   "with_budget": 5,
+   "with_youtube": 42,
+   "with_series": 39,
+   "india_country": 5,
+   "categories_staged": {
+    "album": 26,
+    "animated_film": 36,
+    "series": 8,
+    "anime": 14,
+    "tv_season": 2
+   }
+  },
+  "next_30_staged": [
+   {
+    "title": "Silenzio Amore",
+    "releaseDate": "2026-12-13",
+    "datePrecision": "day",
+    "qid": "Q142534210",
+    "cast": 0,
+    "directors": 0
+   },
+   {
+    "title": "La bola negra",
+    "releaseDate": "2026-12-16",
+    "datePrecision": "day",
+    "qid": "Q134548431",
+    "cast": 19,
+    "directors": 2
+   },
+   {
+    "title": "Just an Illusion",
+    "releaseDate": "2026-12-17",
+    "datePrecision": "day",
+    "qid": "Q138504368",
+    "cast": 8,
+    "directors": 2
+   },
+   {
+    "title": "Racing Johnny",
+    "releaseDate": "2026-12-17",
+    "datePrecision": "day",
+    "qid": "Q139647900",
+    "cast": 5,
+    "directors": 1
+   },
+   {
+    "title": "We Are the Orchestra",
+    "releaseDate": "2026-12-17",
+    "datePrecision": "day",
+    "qid": "Q140482918",
+    "cast": 0,
+    "directors": 1
+   },
+   {
+    "title": "Roxette \u2013 Live in Sydney 1991",
+    "releaseDate": "2026-12-17",
+    "datePrecision": "day",
+    "qid": "Q142138264",
+    "cast": 8,
+    "directors": 1
+   },
+   {
+    "title": "Santa\u2019s Workshop",
+    "releaseDate": "2026-12-17",
+    "datePrecision": "day",
+    "qid": "Q142085731",
+    "cast": 0,
+    "directors": 1
+   },
+   {
+    "title": "La Gradiva",
+    "releaseDate": "2026-12-18",
+    "datePrecision": "day",
+    "qid": "Q139374374",
+    "cast": 1,
+    "directors": 1
+   },
+   {
+    "title": "Il ministero dell'amore",
+    "releaseDate": "2026-12-18",
+    "datePrecision": "day",
+    "qid": "Q142308945",
+    "cast": 0,
+    "directors": 1
+   },
+   {
+    "title": "Ray Gunn",
+    "releaseDate": "2026-12-18",
+    "datePrecision": "day",
+    "qid": "Q126722991",
+    "cast": 0,
+    "directors": 1
+   },
+   {
+    "title": "No Means No",
+    "releaseDate": "2026-12-18",
+    "datePrecision": "day",
+    "qid": "Q106106609",
+    "cast": 0,
+    "directors": 0
+   },
+   {
+    "title": "The Angry Birds Movie 3",
+    "releaseDate": "2026-12-23",
+    "datePrecision": "day",
+    "qid": "Q128809323",
+    "cast": 0,
+    "directors": 1
+   },
+   {
+    "title": "Com\u00e9die-Fran\u00e7aise",
+    "releaseDate": "2026-12-24",
+    "datePrecision": "day",
+    "qid": "Q138748970",
+    "cast": 12,
+    "directors": 1
+   },
+   {
+    "title": "Kochschule Schwarz",
+    "releaseDate": "2026-12-24",
+    "datePrecision": "day",
+    "qid": "Q140466219",
+    "cast": 10,
+    "directors": 1
+   },
+   {
+    "title": "Camembert",
+    "releaseDate": "2026-12-24",
+    "datePrecision": "day",
+    "qid": "Q142089523",
+    "cast": 9,
+    "directors": 2
+   },
+   {
+    "title": "Werwulf",
+    "releaseDate": "2026-12-25",
+    "datePrecision": "day",
+    "qid": "Q131853471",
+    "cast": 5,
+    "directors": 1
+   },
+   {
+    "title": "Artificial",
+    "releaseDate": "2026-12-25",
+    "datePrecision": "day",
+    "qid": "Q135267913",
+    "cast": 14,
+    "directors": 1
+   },
+   {
+    "title": "Mission Cross 2",
+    "releaseDate": "2026-12-25",
+    "datePrecision": "day",
+    "qid": "Q137843078",
+    "cast": 4,
+    "directors": 0
+   },
+   {
+    "title": "It Will Happen Tonight",
+    "releaseDate": "2026-12-25",
+    "datePrecision": "day",
+    "qid": "Q138095047",
+    "cast": 5,
+    "directors": 1
+   },
+   {
+    "title": "Star Wars: Gobaith Newydd",
+    "releaseDate": "2026-12-25",
+    "datePrecision": "day",
+    "qid": "Q142095557",
+    "cast": 0,
+    "directors": 0
+   },
+   {
+    "title": "Bentornati al Sud",
+    "releaseDate": "2026-12-25",
+    "datePrecision": "day",
+    "qid": "Q142309365",
+    "cast": 0,
+    "directors": 1
+   },
+   {
+    "title": "Salute!",
+    "releaseDate": "2026-12-25",
+    "datePrecision": "day",
+    "qid": "Q142393773",
+    "cast": 0,
+    "directors": 1
+   },
+   {
+    "title": "Bukkene Bruse drar til Syden",
+    "releaseDate": "2026-12-25",
+    "datePrecision": "day",
+    "qid": "Q142532321",
+    "cast": 0,
+    "directors": 1
+   },
+   {
+    "title": "Mr. Irrelevant: The John Tuggle Story",
+    "releaseDate": "2026-12-25",
+    "datePrecision": "day",
+    "qid": "Q134272423",
+    "cast": 4,
+    "directors": 1
+   },
+   {
+    "title": "H\u00f6sten med G\u00f6ran",
+    "releaseDate": "2026-12-25",
+    "datePrecision": "day",
+    "qid": "Q136483523",
+    "cast": 2,
+    "directors": 1
+   },
+   {
+    "title": "Viqueens",
+    "releaseDate": "2026-12-25",
+    "datePrecision": "day",
+    "qid": "Q137761539",
+    "cast": 0,
+    "directors": 1
+   },
+   {
+    "title": "Nutmeg & Mistletoe",
+    "releaseDate": "2026-12-25",
+    "datePrecision": "day",
+    "qid": "Q138241322",
+    "cast": 10,
+    "directors": 1
+   },
+   {
+    "title": "Non, tu exag\u00e8res",
+    "releaseDate": "2026-12-27",
+    "datePrecision": "day",
+    "qid": "Q140249809",
+    "cast": 1,
+    "directors": 2
+   },
+   {
+    "title": "You Can See Everything",
+    "releaseDate": "2026-12-30",
+    "datePrecision": "day",
+    "qid": "Q141336617",
+    "cast": 3,
+    "directors": 2
+   },
+   {
+    "title": "The Electric Kiss",
+    "releaseDate": "2026-12-31",
+    "datePrecision": "day",
+    "qid": "Q138850159",
+    "cast": 6,
+    "directors": 1
+   }
+  ],
+  "state": "staged only \u2014 NOT imported, NOT public",
+  "source": "upcoming-wave/staging/upcoming_films.json + summary.json"
+ },
+ "hosting": {
+  "storage": {
+   "measured": "2026-12-13",
+   "method": "du -sm per package on launch-v3/ (MiB, disk blocks); bounded scans, two passes",
+   "cap_note": "GitHub Pages published-site size limit 1 GB per site (soft-enforced); computed vs 1024 MiB",
+   "packages": [
+    {
+     "package": "entoryx-movies-3",
+     "du_mib": 629,
+     "pages": 19801,
+     "files": 19806,
+     "pct_of_1gib": 61.4,
+     "headroom_mib_vs_1gib": 395
+    },
+    {
+     "package": "entoryx-movies-4",
+     "du_mib": 625,
+     "pages": 19801,
+     "files": 19806,
+     "pct_of_1gib": 61.0,
+     "headroom_mib_vs_1gib": 399
+    },
+    {
+     "package": "entoryx-movies-5",
+     "du_mib": 624,
+     "pages": 19801,
+     "files": 19806,
+     "pct_of_1gib": 60.9,
+     "headroom_mib_vs_1gib": 400
+    },
+    {
+     "package": "entoryx-movies-7",
+     "du_mib": 624,
+     "pages": 19801,
+     "files": 19806,
+     "pct_of_1gib": 60.9,
+     "headroom_mib_vs_1gib": 400
+    },
+    {
+     "package": "entoryx-movies-2",
+     "du_mib": 621,
+     "pages": 19801,
+     "files": 19806,
+     "pct_of_1gib": 60.6,
+     "headroom_mib_vs_1gib": 403
+    },
+    {
+     "package": "entoryx-movies-6",
+     "du_mib": 619,
+     "pages": 19801,
+     "files": 19806,
+     "pct_of_1gib": 60.4,
+     "headroom_mib_vs_1gib": 405
+    },
+    {
+     "package": "entoryx-movies-8",
+     "du_mib": 611,
+     "pages": 19801,
+     "files": 19806,
+     "pct_of_1gib": 59.7,
+     "headroom_mib_vs_1gib": 413
+    },
+    {
+     "package": "entoryx-movies",
+     "du_mib": 587,
+     "pages": 19801,
+     "files": 19806,
+     "pct_of_1gib": 57.3,
+     "headroom_mib_vs_1gib": 437
+    },
+    {
+     "package": "entoryx-people-6",
+     "du_mib": 513,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 50.1,
+     "headroom_mib_vs_1gib": 511
+    },
+    {
+     "package": "entoryx-people-7",
+     "du_mib": 512,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 50.0,
+     "headroom_mib_vs_1gib": 512
+    },
+    {
+     "package": "entoryx-people-4",
+     "du_mib": 501,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 48.9,
+     "headroom_mib_vs_1gib": 523
+    },
+    {
+     "package": "entoryx-people-5",
+     "du_mib": 497,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 48.5,
+     "headroom_mib_vs_1gib": 527
+    },
+    {
+     "package": "entoryx-people-8",
+     "du_mib": 482,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 47.1,
+     "headroom_mib_vs_1gib": 542
+    },
+    {
+     "package": "entoryx-people-3",
+     "du_mib": 468,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 45.7,
+     "headroom_mib_vs_1gib": 556
+    },
+    {
+     "package": "entoryx-movies-9",
+     "du_mib": 460,
+     "pages": 15278,
+     "files": 15283,
+     "pct_of_1gib": 44.9,
+     "headroom_mib_vs_1gib": 564
+    },
+    {
+     "package": "entoryx-people-15",
+     "du_mib": 440,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 43.0,
+     "headroom_mib_vs_1gib": 584
+    },
+    {
+     "package": "entoryx-people-9",
+     "du_mib": 437,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 42.7,
+     "headroom_mib_vs_1gib": 587
+    },
+    {
+     "package": "entoryx-people-14",
+     "du_mib": 437,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 42.7,
+     "headroom_mib_vs_1gib": 587
+    },
+    {
+     "package": "entoryx-people-10",
+     "du_mib": 436,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 42.6,
+     "headroom_mib_vs_1gib": 588
+    },
+    {
+     "package": "entoryx-people-11",
+     "du_mib": 436,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 42.6,
+     "headroom_mib_vs_1gib": 588
+    },
+    {
+     "package": "entoryx-people-12",
+     "du_mib": 436,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 42.6,
+     "headroom_mib_vs_1gib": 588
+    },
+    {
+     "package": "entoryx-people-13",
+     "du_mib": 435,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 42.5,
+     "headroom_mib_vs_1gib": 589
+    },
+    {
+     "package": "entoryx-people-2",
+     "du_mib": 430,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 42.0,
+     "headroom_mib_vs_1gib": 594
+    },
+    {
+     "package": "entoryx-people",
+     "du_mib": 428,
+     "pages": 19991,
+     "files": 19996,
+     "pct_of_1gib": 41.8,
+     "headroom_mib_vs_1gib": 596
+    },
+    {
+     "package": "main",
+     "du_mib": 347,
+     "pages": 2699,
+     "files": 2706,
+     "pct_of_1gib": 33.9,
+     "headroom_mib_vs_1gib": 677
+    },
+    {
+     "package": "entoryx-series",
+     "du_mib": 326,
+     "pages": 11890,
+     "files": 11895,
+     "pct_of_1gib": 31.8,
+     "headroom_mib_vs_1gib": 698
+    },
+    {
+     "package": "entoryx-people-16",
+     "du_mib": 286,
+     "pages": 13024,
+     "files": 13029,
+     "pct_of_1gib": 27.9,
+     "headroom_mib_vs_1gib": 738
+    },
+    {
+     "package": "entoryx-awards",
+     "du_mib": 108,
+     "pages": 7356,
+     "files": 7361,
+     "pct_of_1gib": 10.5,
+     "headroom_mib_vs_1gib": 916
+    },
+    {
+     "package": "entoryx-music",
+     "du_mib": 76,
+     "pages": 4882,
+     "files": 4887,
+     "pct_of_1gib": 7.4,
+     "headroom_mib_vs_1gib": 948
+    }
+   ],
+   "total_mib": 13431,
+   "total_gib": 13.12,
+   "largest": {
+    "package": "entoryx-movies-3",
+    "du_mib": 629,
+    "pages": 19801,
+    "files": 19806,
+    "pct_of_1gib": 61.4,
+    "headroom_mib_vs_1gib": 395
+   },
+   "manifest_bytes_2026_12_08": 6827717963
+  },
+  "cap": "GitHub Pages: 1 GB published site per package; 100 GB/month soft bandwidth per site",
+  "bandwidth_note": "Detail view \u224831\u201348 KB uncompressed (HTML sample + ~11.1 KB card, CSS cached); 100 GB \u2248 2.0M views/mo/site at 50 KB. Risk: main/assets/search-index.js 3.86 MB. See production-audit/scalability.md \u00a72.",
+  "source": "production-audit/storage.json (du -sm 2026-12-13)"
+ },
+ "seo": {
+  "known": [
+   {
+    "metric": "GSC discovered pages (all sections)",
+    "value": 512935,
+    "as_of": "2026-12-12",
+    "source": "growth log / owner GSC (discovered \u2260 indexed)"
+   },
+   {
+    "metric": "Impressions / 24h (main)",
+    "value": 642,
+    "as_of": "2026-12-13",
+    "source": "owner Search Console export 2026-12-13"
+   },
+   {
+    "metric": "Clicks (main, first)",
+    "value": 3,
+    "as_of": "2026-12-13",
+    "source": "owner Search Console export 2026-12-13"
+   },
+   {
+    "metric": "Avg position (main)",
+    "value": 9.1,
+    "as_of": "2026-12-13",
+    "source": "owner Search Console export 2026-12-13"
+   },
+   {
+    "metric": "IndexNow URLs accepted (tier-4 run)",
+    "value": 500635,
+    "as_of": "2026-12-13",
+    "source": "seo-work/indexnow-results-tier4.json"
+   },
+   {
+    "metric": "Google-indexed pages",
+    "value": null,
+    "as_of": null,
+    "source": "UNKNOWN \u2014 no GSC API authorised; owner manual entry below"
+   }
+  ],
+  "manual_fields": [
+   "date",
+   "section",
+   "discovered",
+   "indexed",
+   "impressions_24h",
+   "clicks_24h",
+   "avg_position",
+   "notes"
+  ],
+  "manual_note": "Manual GSC entries are stored in this browser's localStorage only, with JSON export/import. No API is connected."
+ },
+ "funnel": [
+  {
+   "domain": "Public pages (all packages)",
+   "discovered": null,
+   "downloaded": null,
+   "validated": 513402,
+   "imported": 513402,
+   "public": 513402,
+   "google_indexed": null,
+   "source": "launch-v3/LAUNCH_MANIFEST_V3.json (verify PASS 513,402); indexed UNKNOWN (GSC discovered 512,935)"
+  },
+  {
+   "domain": "Catalogue movies",
+   "discovered": null,
+   "downloaded": null,
+   "validated": 173677,
+   "imported": 173677,
+   "public": null,
+   "google_indexed": null,
+   "source": "backups/2026-12-08/movies.jsonl; public movie pages span movies..movies-9 packages"
+  },
+  {
+   "domain": "MusicBrainz artists",
+   "discovered": 3061239,
+   "downloaded": 3061239,
+   "validated": 3060328,
+   "imported": 316911,
+   "public": null,
+   "google_indexed": null,
+   "source": "mb-merge/merge_progress.json (staged new 3,060,328; live 316,911; merge paused chunk 0317)"
+  },
+  {
+   "domain": "Upcoming films (Wikidata)",
+   "discovered": 402,
+   "downloaded": 402,
+   "validated": 386,
+   "imported": 0,
+   "public": 0,
+   "google_indexed": 0,
+   "source": "upcoming-wave/staging/summary.json (staged, not deployed)"
+  },
+  {
+   "domain": "Held movies (year/title recovery)",
+   "discovered": 20650,
+   "downloaded": null,
+   "validated": 67,
+   "imported": 0,
+   "public": 0,
+   "google_indexed": 0,
+   "source": "movie-news-wave/REPORT.md (~20,650 held); build_summary.json merge-ready"
+  },
+  {
+   "domain": "Real artwork assets",
+   "discovered": null,
+   "downloaded": 25538,
+   "validated": 23989,
+   "imported": 23989,
+   "public": 23989,
+   "google_indexed": null,
+   "source": "artwork-expansion/analysis.json (rejected rows excluded)"
+  }
+ ],
+ "downloads": [
+  {
+   "item": "Discogs dumps",
+   "downloaded_mb_on_disk": 1177.1,
+   "log": "admin-dashboard/download_discogs.log",
+   "log_mtime": "2026-12-13",
+   "source": "discogs/work/ (shallow size; state UNKNOWN beyond bytes on disk)"
+  },
+  {
+   "item": "Podcast Index dump",
+   "downloaded_mb_on_disk": 786.2,
+   "log": "podcasts/fetch.log",
+   "log_mtime": "2026-12-13",
+   "source": "podcasts/work/ (shallow size; state UNKNOWN beyond bytes on disk)"
+  },
+  {
+   "item": "Open Library dumps",
+   "downloaded_mb_on_disk": 2456.8,
+   "log": "openlibrary/fetch.log",
+   "log_mtime": "2026-12-13",
+   "source": "openlibrary/work/ (shallow size; state UNKNOWN beyond bytes on disk)"
+  },
+  {
+   "item": "Europeana harvest",
+   "downloaded_mb_on_disk": 0.0,
+   "log": null,
+   "log_mtime": null,
+   "source": "europeana/staging/ (shallow size; state UNKNOWN beyond bytes on disk)"
+  }
+ ]
+}
