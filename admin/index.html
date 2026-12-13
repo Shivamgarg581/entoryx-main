@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>ENTORYX Admin Dashboard</title>
+<title>ENTORYX — Catalogue Statistics</title>
 <style>
-:root{--bg:#0b0e14;--card:#141a26;--line:#232c3f;--tx:#e8ecf4;--mut:#8b96ad;--acc:#e8b34b;--grn:#3ecf8e;--red:#f26d6d}
+:root{--bg:#0b0e14;--card:#141a26;--line:#232c3f;--tx:#e8ecf4;--mut:#8b96ad;--acc:#e8b34b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
 header{padding:28px 32px 8px}h1{margin:0;font-size:26px;letter-spacing:.04em}h1 span{color:var(--acc)}
 .sub{color:var(--mut);font-size:13px}main{padding:16px 32px 48px;display:grid;gap:20px;max-width:1280px;margin:auto}
@@ -15,114 +15,14 @@ h2{margin:0 0 14px;font-size:16px;letter-spacing:.06em;text-transform:uppercase;
 .stat b{display:block;font-size:24px}.stat i{font-style:normal;color:var(--mut);font-size:12px}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-.src{color:var(--mut);font-size:12px;font-family:ui-monospace,monospace}
-.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
-.ok{color:var(--grn)}.warn{color:var(--acc)}ul{margin:0;padding-left:18px}li{margin:5px 0}
-button{background:#1c2538;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}
-button:hover{border-color:var(--acc);color:var(--acc)}
-input{background:#0e1320;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font:inherit;font-size:13px;width:100%}
-.bar{height:8px;background:#0e1320;border:1px solid var(--line);border-radius:99px;overflow:hidden;min-width:110px}
-.bar i{display:block;height:100%;background:var(--acc)}
-.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
-.form label{font-size:12px;color:var(--mut)}
-.cmd{font-family:ui-monospace,monospace;font-size:12px;color:var(--mut)}
 @media(max-width:640px){main,header{padding-left:16px;padding-right:16px}}
 </style></head><body>
-<header><h1>ENTORYX <span>Admin</span></h1>
-<div class="sub" id="gen">Loading snapshot…</div>
-<div class="sub">Internal dashboard · noindex · every figure traces to a source file shown beside it</div></header>
-<main id="app"></main>
-<script>
-const fmt=n=>n==null?"unknown":n.toLocaleString("en-IN");
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function downloadJSON(name,obj){const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:"application/json"}));
- a.download=name;a.click();URL.revokeObjectURL(a.href);}
-let DATA=null;
-function retryQueue(i){const f=DATA.failed[i];
- downloadJSON(f.queue_file,{queue:f.queue_kind,item:f.item,count:f.count,action:f.retry_action,
-  source:f.source,generated:new Date().toISOString(),
-  instruction:"Operator/worker: place this file in the job folder, acquire the deploy lock (production-audit/scalability.md §4), run the action in bounded chunks with checkpoints (§5). This dashboard cannot execute jobs."});}
-const SEO_KEY="entoryx_seo_manual";
-const seoLoad=()=>{try{return JSON.parse(localStorage.getItem(SEO_KEY))||[]}catch(e){return[]}};
-function seoRender(){const rows=seoLoad();
- document.getElementById("seo-manual").innerHTML=rows.length?
- `<table><tr><th>Date</th><th>Section</th><th>Discovered</th><th>Indexed</th><th>Impr/24h</th><th>Clicks/24h</th><th>Avg pos</th><th>Notes</th><th></th></tr>${
-  rows.map((r,i)=>`<tr><td>${esc(r.date)}</td><td>${esc(r.section)}</td><td>${esc(r.discovered)}</td><td>${esc(r.indexed)}</td><td>${esc(r.impressions_24h)}</td><td>${esc(r.clicks_24h)}</td><td>${esc(r.avg_position)}</td><td>${esc(r.notes)}</td><td><button onclick="seoDel(${i})">Delete</button></td></tr>`).join("")}</table>`
- :`<p class="sub">No manual GSC entries yet in this browser.</p>`;}
-function seoAdd(){const r={};DATA.seo.manual_fields.forEach(f=>r[f]=document.getElementById("seo-"+f).value.trim());
- if(!r.date){alert("Date is required");return}
- const rows=seoLoad();rows.push(r);localStorage.setItem(SEO_KEY,JSON.stringify(rows));seoRender();}
-function seoDel(i){const rows=seoLoad();rows.splice(i,1);localStorage.setItem(SEO_KEY,JSON.stringify(rows));seoRender();}
-function seoExport(){downloadJSON("entoryx-seo-manual.json",seoLoad());}
-function seoImport(ev){const file=ev.target.files[0];if(!file)return;file.text().then(t=>{
- const rows=JSON.parse(t);if(!Array.isArray(rows))throw new Error("not an array");
- localStorage.setItem(SEO_KEY,JSON.stringify(rows));seoRender();}).catch(e=>alert("Import failed: "+e.message));}
-fetch("data.json").then(r=>r.json()).then(d=>{DATA=d;
- document.getElementById("gen").textContent="Snapshot generated "+d.generated.replace("T"," ");
- const el=document.getElementById("app");
- const hero=["Movies","Series","People","Episodes","Songs","Award wins"];
- el.innerHTML=`
- <section><h2>Database</h2><div class="grid">${
-   d.catalogue.filter(c=>hero.includes(c.category)).map(c=>
-   `<div class="stat"><b>${fmt(c.count)}</b><i>${c.category}</i></div>`).join("")}</div>
- <table><tr><th>Category</th><th>Count</th><th>Source</th><th>As of</th></tr>${
-   d.catalogue.map(c=>`<tr><td>${c.category}</td><td>${fmt(c.count)}</td>
-   <td class="src">${c.source}</td><td>${c.as_of||"—"}</td></tr>`).join("")}</table></section>
- <section><h2>News generation</h2>
- <p>Simulated yield: <b>${d.news.simulated_daily_yield_avg} stories/day</b>
- <span class="src">${d.news.yield_source}</span></p>
- <p>Engine: <span class="src">${d.news.engine}</span><br>GDELT: ${d.news.gdelt_status}</p>
- <table><tr><th>Sample file</th><th>Stories</th><th>Generated</th></tr>${
-   d.news.sample_days.map(n=>`<tr><td class="src">${n.file}</td><td>${fmt(n.stories)}</td><td>${n.generated}</td></tr>`).join("")}</table></section>
- <section><h2>Source health</h2><table><tr><th>Source</th><th>Licence</th><th>Status</th><th>Evidence</th></tr>${
-   d.sources.map(s=>`<tr><td>${s.source}</td><td>${s.licence}</td><td>${s.status}</td>
-   <td class="src">${s.evidence}</td></tr>`).join("")}</table></section>
- <section><h2>Held / failed records</h2><table><tr><th>Item</th><th>Count</th><th>Source</th></tr>${
-   d.held.map(h=>`<tr><td>${h.item}</td><td>${fmt(h.count)}</td><td class="src">${h.source}</td></tr>`).join("")}</table></section>
- <section><h2>Growth log</h2><table><tr><th>Date</th><th>Event</th><th>Source</th></tr>${
-   d.growth.map(g=>`<tr><td>${g.date}</td><td>${g.event}</td><td class="src">${g.source}</td></tr>`).join("")}</table></section>
- <section><h2>Pending tasks</h2><ul>${d.pending.map(p=>`<li>${p}</li>`).join("")}</ul></section>
- <section><h2>Workstreams</h2><table><tr><th>Workstream</th><th>State</th><th>Detail</th><th>Source</th></tr>${
-   d.workstreams.map(w=>`<tr><td>${esc(w.name)}</td><td><span class="pill">${esc(w.state)}</span></td><td>${esc(w.detail)}</td><td class="src">${esc(w.source)}</td></tr>`).join("")}</table></section>
- <section><h2>Import progress</h2><table><tr><th>Item</th><th>Done / Total</th><th>Progress</th><th>Source</th></tr>${
-   d.import_progress.map(r=>`<tr><td>${esc(r.item)}</td><td>${fmt(r.done)} / ${fmt(r.total)} (${r.pct==null?"unknown":r.pct+"%"})</td>
-   <td><div class="bar"><i style="width:${r.pct||0}%"></i></div></td><td class="src">${esc(r.source)}</td></tr>`).join("")}</table>
- <h2 style="margin-top:18px">Downloads on disk</h2><table><tr><th>Item</th><th>MB on disk</th><th>Log</th><th>Log date</th></tr>${
-   d.downloads.map(x=>`<tr><td>${esc(x.item)}</td><td>${x.downloaded_mb_on_disk==null?"unknown":fmt(x.downloaded_mb_on_disk)}</td><td class="src">${esc(x.log||"—")}</td><td>${esc(x.log_mtime||"—")}</td></tr>`).join("")}</table></section>
- <section><h2>Record-state funnel</h2><p class="sub">States are distinct: discovered ≠ downloaded ≠ validated ≠ imported ≠ publicly accessible ≠ Google-indexed. “unknown” means not measured, never estimated.</p>
- <table><tr><th>Domain</th><th>Discovered</th><th>Downloaded</th><th>Validated</th><th>Imported</th><th>Public</th><th>Google-indexed</th><th>Source</th></tr>${
-   d.funnel.map(r=>`<tr><td>${esc(r.domain)}</td><td>${fmt(r.discovered)}</td><td>${fmt(r.downloaded)}</td><td>${fmt(r.validated)}</td><td>${fmt(r.imported)}</td><td>${fmt(r.public)}</td><td>${fmt(r.google_indexed)}</td><td class="src">${esc(r.source)}</td></tr>`).join("")}</table></section>
- <section><h2>Failed / held records + retry controls</h2>
- <p class="sub">Controls are real but honest: each downloads a queue JSON file for the operator/worker to run under the deploy-lock + checkpoint standards (production-audit/scalability.md §4–5). This static dashboard cannot execute jobs itself.</p>
- <table><tr><th>Item</th><th>Count</th><th>Retry action</th><th>Control</th><th>Source</th></tr>${
-   d.failed.map((f,i)=>`<tr><td>${esc(f.item)}</td><td>${fmt(f.count)}</td><td>${esc(f.retry_action)}<br><span class="cmd">queue file: ${esc(f.queue_file)}</span></td>
-   <td><button onclick="retryQueue(${i})">Download retry queue</button></td><td class="src">${esc(f.source)}</td></tr>`).join("")}</table></section>
- <section><h2>Image coverage</h2><div class="grid">
-   <div class="stat"><b>${fmt(d.image_coverage.active_real_artwork)}</b><i>Active real artwork</i></div>
-   <div class="stat"><b>${fmt(d.image_coverage.designed_cards_v2)}</b><i>Designed cards v2</i></div>
-   <div class="stat"><b>${fmt(d.image_coverage.people_with_photo)}</b><i>People with real photo</i></div>
-   <div class="stat"><b>${fmt(d.image_coverage.people_photo_targets_staging3)}</b><i>Staging3 photo targets</i></div>
-   <div class="stat"><b>${fmt(d.image_coverage.rejected)}</b><i>Rejected assets</i></div>
-   <div class="stat"><b>${fmt(d.image_coverage.held_godl_gfdl)}</b><i>Held GODL/GFDL</i></div></div>
- <p class="sub">${esc(d.image_coverage.note)}</p><p class="src">${esc(d.image_coverage.source)}</p></section>
- <section><h2>Upcoming releases (staged)</h2>
- <p>${esc(d.upcoming.state)}. Discovered ${fmt(d.upcoming.summary.films_wikidata)} · staged new ${fmt(d.upcoming.summary.films_staged_new)} · already in catalogue ${fmt(d.upcoming.summary.films_already_catalogue)} · held ${fmt(d.upcoming.summary.films_held)} <span class="src">${esc(d.upcoming.source)}</span></p>
- <table><tr><th>Release</th><th>Precision</th><th>Title</th><th>Cast held</th><th>Directors held</th><th>QID</th></tr>${
-   d.upcoming.next_30_staged.map(f=>`<tr><td>${esc(f.releaseDate||"TBA")}</td><td>${esc(f.datePrecision)}</td><td>${esc(f.title)}</td><td>${f.cast}</td><td>${f.directors}</td><td class="src">${esc(f.qid)}</td></tr>`).join("")}</table></section>
- <section><h2>Hosting / usage</h2><p>${esc(d.hosting.cap)}</p><p class="sub">${esc(d.hosting.bandwidth_note)}</p>
- ${d.hosting.storage?`<p>Total on disk: <b>${fmt(d.hosting.storage.total_mib)} MiB (${d.hosting.storage.total_gib} GiB)</b> across 29 packages · measured ${esc(d.hosting.storage.measured)} <span class="src">${esc(d.hosting.source)}</span></p>
- <table><tr><th>Package</th><th>MiB</th><th>% of 1 GiB cap</th><th>Headroom MiB</th><th>Pages</th></tr>${
-   d.hosting.storage.packages.map(p=>`<tr><td>${esc(p.package)}</td><td>${fmt(p.du_mib)}</td><td>${p.pct_of_1gib}%</td><td>${fmt(p.headroom_mib_vs_1gib)}</td><td>${fmt(p.pages)}</td></tr>`).join("")}</table>`
- :`<p class="warn">Storage scan missing — run the audit to produce production-audit/storage.json.</p>`}</section>
- <section><h2>SEO / indexing</h2><table><tr><th>Metric</th><th>Value</th><th>As of</th><th>Source</th></tr>${
-   d.seo.known.map(s=>`<tr><td>${esc(s.metric)}</td><td>${fmt(s.value)}</td><td>${esc(s.as_of||"—")}</td><td class="src">${esc(s.source)}</td></tr>`).join("")}</table>
- <h2 style="margin-top:18px">Owner GSC manual entry</h2><p class="sub">${esc(d.seo.manual_note)}</p>
- <div class="form">${d.seo.manual_fields.map(f=>`<label>${esc(f)}<input id="seo-${f}" ${f==="date"?'type="date"':""}></label>`).join("")}</div>
- <p><button onclick="seoAdd()">Save entry (this browser)</button>
- <button onclick="seoExport()">Export JSON</button>
- <label class="sub">Import JSON <input type="file" accept=".json" onchange="seoImport(event)" style="width:auto"></label></p>
- <div id="seo-manual"></div></section>`;
- seoRender();
-}).catch(e=>{document.getElementById("gen").textContent="Failed to load data.json — run generate_dashboard.py";});
-</script></body></html>
+<header><h1>ENTORYX <span>Statistics</span></h1>
+<div class="sub">Public catalogue statistics · snapshot 2026-12-13</div></header>
+<main>
+<section><h2>Catalogue</h2><div class="grid"><div class="stat"><b>186,153</b><i>Movies</i></div><div class="stat"><b>11,889</b><i>Series</i></div><div class="stat"><b>113,976</b><i>Episodes</i></div><div class="stat"><b>312,873</b><i>People</i></div><div class="stat"><b>3,430</b><i>Songs</i></div><div class="stat"><b>27,752</b><i>Award wins</i></div></div>
+<table><tr><th>Category</th><th>Count</th><th>As of</th></tr><tr><td>Movies</td><td>186,153</td><td>2026-12-13</td></tr><tr><td>Series</td><td>11,889</td><td>2026-12-08</td></tr><tr><td>Seasons</td><td>22,798</td><td>2026-12-08</td></tr><tr><td>Episodes</td><td>113,976</td><td>2026-12-08</td></tr><tr><td>People</td><td>312,873</td><td>2026-12-08</td></tr><tr><td>Movie credits</td><td>964,321</td><td>2026-12-08</td></tr><tr><td>Series credits</td><td>45,947</td><td>2026-12-08</td></tr><tr><td>Songs</td><td>3,430</td><td>2026-12-08</td></tr><tr><td>Albums</td><td>420</td><td>2026-12-08</td></tr><tr><td>Song credits</td><td>6,022</td><td>2026-12-08</td></tr><tr><td>Award wins</td><td>27,752</td><td>2026-12-08</td></tr><tr><td>Award categories</td><td>6,114</td><td>2026-12-08</td></tr><tr><td>Award ceremonies</td><td>1,241</td><td>2026-12-08</td></tr><tr><td>Synopses</td><td>3,188</td><td>2026-12-08</td></tr><tr><td>Filming locations</td><td>2,098</td><td>2026-12-08</td></tr></table></section>
+<section><h2>Image coverage</h2><div class="grid"><div class="stat"><b>23,989</b><i>Licence-verified real artwork</i></div><div class="stat"><b>380,228</b><i>Designed title cards</i></div><div class="stat"><b>115,862</b><i>People with a real photo</i></div><div class="stat"><b>37.0%</b><i>People photo coverage</i></div></div>
+<p class="sub">Every public record shows licence-verified real artwork or its own designed title card.</p></section>
+<section><h2>Growth</h2><table><tr><th>Date</th><th>Milestone</th></tr><tr><td>2026-12-08</td><td>Catalogue snapshot: 173,677 movies; 312,873 people; 11,889 series</td></tr><tr><td>2026-12-10</td><td>Site live on GitHub Pages, 29 packages, entoryx.bond</td></tr><tr><td>2026-12-11</td><td>Tier-1+Tier-2 SEO deployed; 355,009 designed cards; sitemap 513,402 URLs</td></tr></table></section>
+</main></body></html>
