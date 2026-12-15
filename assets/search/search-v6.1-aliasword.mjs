@@ -37,11 +37,12 @@
 // The manifest is loaded once per session and reported separately
 // (searcher.manifestBytes), matching evaluate.py.
 
-export const KINDS = ['Movie', 'Person', 'Series', 'Song', 'Album', 'Artist', 'Company', 'OTT'];
+export const KINDS = ['Movie', 'Person', 'Series', 'Song', 'Album', 'Artist', 'Company', 'OTT',
+                      'Game', 'Anime', 'Manga', 'Character', 'Franchise', 'Esports', 'Comic', 'Book'];
 export const F_ALIAS = 1, F_WORD = 2, F_PROVISIONAL = 4, F_HEADLINE = 8,
              F_WIKI = 16, F_JOINED = 32, F_ALIAS_WORD = 64;
-const KIND_PRIOR = [20, 8, 16, 6, 4, 7, 10, 12];            // v4 prior
-const KIND_PRIOR_V3 = [12, 10, 11, 4, 3, 5, 6, 7];        // headline-fallback prior
+const KIND_PRIOR = [20, 8, 16, 6, 4, 7, 10, 12, 14, 14, 12, 16, 12, 12, 12, 11];            // v4 prior
+const KIND_PRIOR_V3 = [12, 10, 11, 4, 3, 5, 6, 7, 8, 8, 7, 9, 7, 7, 7, 6];        // headline-fallback prior
 const ARTICLES = new Set(['the', 'a', 'an']);
 const SPECIAL = { 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'đ': 'd',
                   'ł': 'l', 'þ': 'th', 'ð': 'd', 'ı': 'i' };
@@ -392,7 +393,7 @@ export class SearcherV4 {
     if (qArt && tArt === qArt) best += 25;
     else if (qArt && !tArt) best -= 45;
     else if (tArt && !qArt) best -= 45;
-    if (best >= 900 && [0, 2, 3, 4].includes(kind) && year) {
+    if (best >= 900 && [0, 2, 3, 4, 8, 9, 10].includes(kind) && year) {
       best += Math.min(16, Math.max(0, Math.floor((Math.trunc(year) - 1960) / 4)));
     }
     if (flags & F_ALIAS) {
@@ -597,7 +598,7 @@ export class SearcherV4 {
       for (const [s, e] of scored) {
         const canon = e[1] || e[0];
         const slug = e[4] || slugify(canon);
-        const k = slug + '\0' + e[3];
+        const k = slug + '\0' + e[3] + '\0' + e[5];
         if (!results.has(k) || s > results.get(k)[0]) results.set(k, [s, e, false]);
       }
     };
@@ -717,7 +718,7 @@ export class SearcherV4 {
       const existing = new Set([...results.keys()].map((k) => k.split('\0')[0]));
       for (const [s, e, via] of cands) {
         if (existing.has(e[4])) continue;
-        const k = e[4] + '\0' + e[3];
+        const k = e[4] + '\0' + e[3] + '\0' + e[5];
         if (!results.has(k) || s > results.get(k)[0]) results.set(k, [s, e, via]);
       }
     }
@@ -864,7 +865,7 @@ export class SearcherV6 extends SearcherV4 {
     if (qArt && tArt === qArt) s += 25;
     else if (qArt && !tArt) s -= 45;
     else if (tArt && !qArt) s -= 45;
-    if (s >= 900 && [0, 2, 3, 4].includes(kind) && year) {
+    if (s >= 900 && [0, 2, 3, 4, 8, 9, 10].includes(kind) && year) {
       s += Math.min(16, Math.max(0, Math.floor((Math.trunc(year) - 1960) / 4)));
     }
     return [s, tier];
@@ -989,7 +990,7 @@ export class SearcherV6 extends SearcherV4 {
       for (const [s, tier, e] of scored) {
         const canon = e[1] || e[0];
         const slug = e[4] || slugify(canon);
-        const k = slug + '\0' + e[3];
+        const k = slug + '\0' + e[3] + '\0' + e[5];
         if (!results.has(k) || tier > results.get(k)[1] || (tier === results.get(k)[1] && s > results.get(k)[0])) {
           results.set(k, [s, tier, e, false]);
         }
@@ -1137,7 +1138,7 @@ export class SearcherV6 extends SearcherV4 {
         const existing = new Set([...results.keys()].map((k) => k.split('\0')[0]));
         for (const [s, tier, e, via] of await this.trigramV6(qnorm, qtoks, kindFilter, fetched)) {
           if (existing.has(e[4])) continue;
-          const k = e[4] + '\0' + e[3];
+          const k = e[4] + '\0' + e[3] + '\0' + e[5];
           if (!results.has(k) || tier > results.get(k)[1] || (tier === results.get(k)[1] && s > results.get(k)[0])) {
             results.set(k, [s, tier, e, via]);
           }

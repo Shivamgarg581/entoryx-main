@@ -6,8 +6,9 @@
 // so importing in Node is safe.
 //
 // Filters, honestly scoped to what the index actually carries:
-//  * Category: engine kindFilter (KINDS codes 0-7 = Movie/Person/Series/
-//    Song/Album/Artist/Company/OTT). Applied inside the engine, so it is exact.
+//  * Category: engine kindFilter (KINDS codes 0-15 = Movie/Person/Series/
+//    Song/Album/Artist/Company/OTT/Game/Anime/Manga/Character/Franchise/
+//    Esports/Comic/Book). Applied inside the engine, so it is exact.
 //  * Year: index entries carry a year but the engine has no year filter,
 //    so the UI fetches the top YEAR_FETCH_LIMIT (50) matches and filters
 //    those by exact year. A match ranked below 50 will not appear; the
@@ -37,6 +38,14 @@ export const KIND_OPTIONS = [
   { value: 'artist', label: 'Artists', kind: 'Artist', kindFilter: 5 },
   { value: 'company', label: 'Companies', kind: 'Company', kindFilter: 6 },
   { value: 'ott', label: 'OTT', kind: 'OTT', kindFilter: 7 },
+  { value: 'game', label: 'Games', kind: 'Game', kindFilter: 8 },
+  { value: 'anime', label: 'Anime', kind: 'Anime', kindFilter: 9 },
+  { value: 'manga', label: 'Manga', kind: 'Manga', kindFilter: 10 },
+  { value: 'character', label: 'Characters', kind: 'Character', kindFilter: 11 },
+  { value: 'franchise', label: 'Franchises', kind: 'Franchise', kindFilter: 12 },
+  { value: 'esports', label: 'Esports', kind: 'Esports', kindFilter: 13 },
+  { value: 'comic', label: 'Comics', kind: 'Comic', kindFilter: 14 },
+  { value: 'book', label: 'Books', kind: 'Book', kindFilter: 15 },
 ];
 
 /** Normalise a raw input value for searching / state decisions. */
