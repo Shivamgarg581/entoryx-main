@@ -1,0 +1,378 @@
+// ENTORYX search UI — final staging package (P2-C round 2).
+// Wires the v6.1 loader (pointer + last-known-good fallback) to the search
+// page markup with keyboard navigation, ARIA live announcements and
+// error/partial states, plus category + year filters. Pure helpers are
+// exported for Node tests; DOM wiring only runs in a browser (guarded),
+// so importing in Node is safe.
+//
+// Filters, honestly scoped to what the index actually carries:
+//  * Category: engine kindFilter (KINDS codes 0-4 = Movie/Person/Series/
+//    Song/Album). Applied inside the engine, so it is exact.
+//  * Year: index entries carry a year but the engine has no year filter,
+//    so the UI fetches the top YEAR_FETCH_LIMIT (50) matches and filters
+//    those by exact year. A match ranked below 50 will not appear; the
+//    page hint and the live announcement both say so.
+//  * Country / language: NOT offered. Index entries have no country or
+//    language field (entry format: search, canonical, year, kindIdx,
+//    slug, hostIdx, flags, rank), so such filters cannot be honoured
+//    and must not be faked.
+import { loadSearcherViaPointerWithFallback, BASE_VERSION, BASE_PATH }
+  from './browser-loader-v6.1-candidate.mjs';
+
+export const POINTER_URL = '/search/current.json';
+export const MIN_QUERY_LENGTH = 2;
+export const DISPLAY_LIMIT = 10;
+export const YEAR_FETCH_LIMIT = 50;
+export const YEAR_MIN = 1000;
+export const YEAR_MAX = 2100;
+
+/** Category options: URL value -> engine kindFilter code (null = all). */
+export const KIND_OPTIONS = [
+  { value: '', label: 'All categories', kind: null, kindFilter: null },
+  { value: 'movie', label: 'Movies', kind: 'Movie', kindFilter: 0 },
+  { value: 'person', label: 'People', kind: 'Person', kindFilter: 1 },
+  { value: 'series', label: 'Series', kind: 'Series', kindFilter: 2 },
+  { value: 'song', label: 'Songs', kind: 'Song', kindFilter: 3 },
+  { value: 'album', label: 'Albums', kind: 'Album', kindFilter: 4 },
+];
+
+/** Normalise a raw input value for searching / state decisions. */
+export function normalizeQuery(raw) {
+  return String(raw ?? '').trim().replace(/\s+/g, ' ');
+}
+
+/** 'empty' | 'too-short' | 'ready' for a raw input value. */
+export function queryState(raw) {
+  const q = normalizeQuery(raw);
+  if (q.length === 0) return 'empty';
+  if (q.length < MIN_QUERY_LENGTH) return 'too-short';
+  return 'ready';
+}
+
+export const TOO_SHORT_HINT =
+  'Type at least two characters to search.';
+
+/** Valid category URL value, or '' (all) for anything unrecognised. */
+export function normalizeKind(raw) {
+  const v = String(raw ?? '').trim().toLowerCase();
+  return KIND_OPTIONS.some((o) => o.value === v) ? v : '';
+}
+
+/** Engine kindFilter code for a category value (null = all categories). */
+export function kindFilterFor(raw) {
+  const v = normalizeKind(raw);
+  return KIND_OPTIONS.find((o) => o.value === v).kindFilter;
+}
+
+/** Human label for a category value ('Movies', 'All categories', …). */
+export function kindLabelFor(raw) {
+  const v = normalizeKind(raw);
+  return KIND_OPTIONS.find((o) => o.value === v).label;
+}
+
+/**
+ * Validate a year filter input.
+ * Empty -> { ok: true, year: null } (no year filter).
+ * A 4-digit year in [YEAR_MIN, YEAR_MAX] -> { ok: true, year }.
+ * Anything else -> { ok: false, year: null, message }.
+ */
+export function validateYear(raw) {
+  const s = String(raw ?? '').trim();
+  if (s === '') return { ok: true, year: null, message: '' };
+  if (!/^\d{4}$/.test(s)) {
+    return { ok: false, year: null,
+             message: 'Enter a four-digit year, or leave the year blank.' };
+  }
+  const year = Number(s);
+  if (year < YEAR_MIN || year > YEAR_MAX) {
+    return { ok: false, year: null,
+             message: `Enter a year between ${YEAR_MIN} and ${YEAR_MAX}, or leave the year blank.` };
+  }
+  return { ok: true, year, message: '' };
+}
+
+/** Engine options for a filter state: exact kind, wider fetch for year. */
+export function searchOptionsFor({ kind = '', year = null } = {}) {
+  return {
+    kindFilter: kindFilterFor(kind),
+    limit: year ? YEAR_FETCH_LIMIT : DISPLAY_LIMIT,
+  };
+}
+
+/** Exact-year filter over fetched results (year null = unchanged copy). */
+export function applyYearFilter(results, year) {
+  if (!year) return [...results];
+  return results.filter((r) => Number(r.year) === year);
+}
+
+/** Query string for a search state (empty q/kind/year omitted). */
+export function buildSearchParams({ q = '', kind = '', year = null } = {}) {
+  const p = new URLSearchParams();
+  const query = normalizeQuery(q);
+  if (query) p.set('q', query);
+  const k = normalizeKind(kind);
+  if (k) p.set('kind', k);
+  if (year) p.set('year', String(year));
+  return p.toString();
+}
+
+/**
+ * Parse a search state from a query string / URLSearchParams.
+ * Unknown kind -> all categories; invalid year -> year null but the raw
+ * value is kept in yearRaw so the UI can show what was in the URL.
+ */
+export function parseSearchParams(search) {
+  const p = search instanceof URLSearchParams
+    ? search : new URLSearchParams(String(search ?? ''));
+  const yearRaw = (p.get('year') ?? '').trim();
+  const y = validateYear(yearRaw);
+  return {
+    q: normalizeQuery(p.get('q') ?? ''),
+    kind: normalizeKind(p.get('kind') ?? ''),
+    year: y.ok ? y.year : null,
+    yearRaw,
+    yearValid: y.ok,
+  };
+}
+
+/**
+ * Next focus index for arrow/Home/End/PageUp/PageDown keys.
+ * -1 = the input itself. Page keys move by 5, clamped to the list.
+ */
+export function moveIndex(current, key, count) {
+  if (count <= 0) return -1;
+  switch (key) {
+    case 'ArrowDown': return current < count - 1 ? current + 1 : current;
+    case 'ArrowUp': return current > 0 ? current - 1 : -1;
+    case 'Home': return 0;
+    case 'End': return count - 1;
+    case 'PageDown': return Math.min(current + 5, count - 1);
+    case 'PageUp': return current - 5 >= 0 ? current - 5 : -1;
+    default: return current;
+  }
+}
+
+/** Text equivalent of one result row (title, kind, year). */
+export function resultLabel(r) {
+  const bits = [r.title];
+  if (r.kind) bits.push(r.kind);
+  if (r.year) bits.push(String(r.year));
+  return bits.join(', ');
+}
+
+/**
+ * Screen-reader announcement for a completed search.
+ * opts: { kind, year, fetchedCount } — when a year filter was applied,
+ * the announcement states it filtered the top YEAR_FETCH_LIMIT matches
+ * (fetchedCount = matches before the year filter), so a zero or small
+ * count is never mistaken for "nothing exists in that year".
+ */
+export function announcement(count, query, top, opts = {}) {
+  const kind = normalizeKind(opts.kind ?? '');
+  const scope = [
+    kind ? ` in ${kindLabelFor(kind).toLowerCase()}` : '',
+    opts.year ? ` from ${opts.year}` : '',
+  ].join('');
+  if (count === 0) {
+    if (opts.year) {
+      return `No results for "${query}"${scope} among the top ` +
+        `${YEAR_FETCH_LIMIT} matches. Try removing the year, or a ` +
+        'different spelling or a shorter search.';
+    }
+    return `No results for "${query}"${scope}. Try a different spelling or a shorter search.`;
+  }
+  let head = `${count} result${count === 1 ? '' : 's'} for "${query}"${scope}.`;
+  if (opts.year) {
+    head += ` Filtered from the top ${YEAR_FETCH_LIMIT} matches` +
+      (typeof opts.fetchedCount === 'number'
+        ? ` (${opts.fetchedCount} before the year filter).` : '.');
+  }
+  return top ? `${head} Top result: ${resultLabel(top)}.` : head;
+}
+
+export function partialNote(fetchErrors) {
+  if (!fetchErrors || fetchErrors.length === 0) return '';
+  return 'Some results could not be loaded (connection problem). ' +
+    'Showing partial results; reconnect and search again for the full list.';
+}
+
+if (typeof document !== 'undefined') {
+  const form = document.getElementById('search-form');
+  const input = document.getElementById('search-input');
+  const kindSelect = document.getElementById('search-kind');
+  const yearInput = document.getElementById('search-year');
+  const count = document.getElementById('search-count');
+  const box = document.getElementById('search-results');
+  const alertBox = document.getElementById('search-alert');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let searcherPromise = null;
+  let debounce = null;
+  let seq = 0;
+
+  const ensureSearcher = () => (searcherPromise ??=
+    loadSearcherViaPointerWithFallback(new URL(POINTER_URL, location.href).href, {
+      fallback: { version: BASE_VERSION, baseUrl: new URL(BASE_PATH, location.href).href },
+    }).then((r) => {
+      if (r.fellBack) console.warn('search pointer fallback:', r.fallbackReason);
+      return r.searcher;
+    }));
+
+  const currentFilters = () => ({
+    kind: kindSelect ? normalizeKind(kindSelect.value) : '',
+    year: yearInput ? validateYear(yearInput.value) : { ok: true, year: null },
+  });
+
+  function syncUrl(query, kind, year) {
+    const qs = buildSearchParams({ q: query, kind, year });
+    const url = qs ? `${location.pathname}?${qs}` : location.pathname;
+    history.replaceState(null, '', url);
+  }
+
+  function clearResults(message = '') {
+    seq++; // invalidate any in-flight search so it cannot repaint
+    box.replaceChildren();
+    box.removeAttribute('aria-busy');
+    alertBox.textContent = '';
+    alertBox.hidden = true;
+    count.textContent = message;
+  }
+
+  async function run(query) {
+    const { kind, year } = currentFilters();
+    if (!year.ok) {
+      if (yearInput) yearInput.setAttribute('aria-invalid', 'true');
+      clearResults(year.message);
+      return;
+    }
+    if (yearInput) yearInput.removeAttribute('aria-invalid');
+    syncUrl(query, kind, year.year);
+    const mine = ++seq;
+    box.setAttribute('aria-busy', 'true');
+    count.textContent = query ? `Searching for "${query}"…` : '';
+    try {
+      const searcher = await ensureSearcher();
+      const r = await searcher.search(
+        query, searchOptionsFor({ kind, year: year.year }));
+      if (mine !== seq) return; // stale response, a newer query owns the UI
+      const shown = applyYearFilter(r.results, year.year);
+      box.replaceChildren();
+      if (shown.length === 0) {
+        const p = document.createElement('p');
+        p.className = 'nores';
+        p.textContent = year.year
+          ? `No results for "${query}" from ${year.year} among the top ${YEAR_FETCH_LIMIT} matches.`
+          : `No results for "${query}".`;
+        box.append(p);
+      }
+      for (const res of shown) {
+        const a = document.createElement('a');
+        a.href = res.url || '#';
+        a.setAttribute('aria-label', resultLabel(res));
+        const tp = document.createElement('span'); tp.className = 'tp'; tp.textContent = res.kind || '';
+        const tt = document.createElement('span'); tt.className = 'tt'; tt.textContent = res.title;
+        tt.dir = 'auto'; // native-script / RTL titles render in their own direction
+        const tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = res.year || '';
+        a.append(tp, tt, tm);
+        box.append(a);
+      }
+      count.textContent = announcement(shown.length, query, shown[0], {
+        kind, year: year.year, fetchedCount: r.results.length,
+      });
+      const note = partialNote(r.fetch_errors);
+      alertBox.textContent = note;
+      alertBox.hidden = !note;
+    } catch (err) {
+      if (mine !== seq) return;
+      // Manifest/pointer failure with no fallback: visible, never silent.
+      alertBox.textContent = 'Search is unavailable right now (index could not be loaded). ' +
+        'Browse the hubs above, or try again when you are back online.';
+      alertBox.hidden = false;
+      count.textContent = '';
+    } finally {
+      if (mine === seq) box.removeAttribute('aria-busy');
+    }
+  }
+
+  // Re-run (or explain) whenever query/filters settle into a valid state.
+  function schedule(immediate = false) {
+    clearTimeout(debounce);
+    const state = queryState(input.value);
+    const { kind, year } = currentFilters();
+    if (state === 'ready') {
+      if (!year.ok) {
+        // Partial year while typing: wait for a complete year or submit.
+        if (!immediate) return;
+        clearResults(year.message);
+        if (yearInput) yearInput.setAttribute('aria-invalid', 'true');
+        return;
+      }
+      if (immediate) run(normalizeQuery(input.value));
+      else debounce = setTimeout(() => run(normalizeQuery(input.value)), 250);
+    } else {
+      syncUrl(state === 'too-short' ? normalizeQuery(input.value) : '',
+              kind, year.ok ? year.year : null);
+      if (state === 'too-short') {
+        debounce = setTimeout(() => clearResults(TOO_SHORT_HINT), immediate ? 0 : 250);
+      } else {
+        clearResults('');
+      }
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    schedule(true);
+  });
+  input.addEventListener('input', () => schedule(false));
+  if (kindSelect) kindSelect.addEventListener('change', () => schedule(true));
+  if (yearInput) {
+    yearInput.addEventListener('input', () => {
+      yearInput.removeAttribute('aria-invalid');
+      schedule(false);
+    });
+    yearInput.addEventListener('change', () => schedule(true));
+  }
+
+  // Keyboard: ArrowDown from input into results; arrows/Home/End/PageUp/
+  // PageDown within; Escape returns focus to the input (and clears the
+  // query if already there; category/year filters are kept).
+  const links = () => [...box.querySelectorAll('a')];
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' && links().length) { e.preventDefault(); links()[0].focus(); }
+    if (e.key === 'Escape') { input.value = ''; schedule(true); }
+  });
+  box.addEventListener('keydown', (e) => {
+    const ls = links();
+    const cur = ls.indexOf(document.activeElement);
+    if (cur < 0) return;
+    if (e.key === 'Escape') { e.preventDefault(); input.focus(); return; }
+    const next = moveIndex(cur, e.key, ls.length);
+    if (next !== cur) {
+      e.preventDefault();
+      (next === -1 ? input : ls[next]).focus({ preventScroll: reducedMotion });
+    }
+  });
+
+  if ('serviceWorker' in navigator) {
+    // Root-scope SW so it controls /search/ and any future search surface.
+    navigator.serviceWorker.register('/sw-search.js').catch((e) =>
+      console.warn('search SW registration failed (search still works online):', e));
+  }
+
+  // Restore q/kind/year from the URL (shared links, back/forward landing).
+  const initial = parseSearchParams(location.search);
+  if (kindSelect) kindSelect.value = initial.kind;
+  if (yearInput && initial.yearRaw) {
+    yearInput.value = initial.yearRaw;
+    if (!initial.yearValid) yearInput.setAttribute('aria-invalid', 'true');
+  }
+  if (initial.q) {
+    input.value = initial.q;
+    if (queryState(initial.q) === 'ready') {
+      if (initial.yearValid) run(initial.q);
+      else clearResults(validateYear(initial.yearRaw).message);
+    } else {
+      clearResults(TOO_SHORT_HINT);
+    }
+  }
+}
