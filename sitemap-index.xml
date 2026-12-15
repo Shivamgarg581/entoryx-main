@@ -128,4 +128,8 @@
     <loc>https://entoryx.bond/sitemap-books.xml</loc>
     <lastmod>2026-12-15</lastmod>
   </sitemap>
+  <sitemap>
+    <loc>https://entoryx.bond/podcasts/sitemap.xml</loc>
+    <lastmod>2026-12-15</lastmod>
+  </sitemap>
 </sitemapindex>
