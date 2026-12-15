@@ -37092,4 +37092,16 @@
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://entoryx.bond/discover/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://entoryx.bond/timeline/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://entoryx.bond/stats/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
 </urlset>

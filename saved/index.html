@@ -47,10 +47,26 @@ buttons on any film, series, person, song, album or artist page.</p>
 <button class="btn glass" type="button" data-clear-data>Clear list, history &amp; settings</button></span></div>
 </section>
 
+
+<!-- phase3-features-b -->
+<section class="sec"><h2>Export, import &amp; clear</h2>
+<p class="lede">Your favourites, watchlist and recently-viewed list live only in this browser.
+Export a JSON backup, import it on another device, or clear everything.</p>
+<p><button class="btn glass" type="button" data-export-list>Export my list (JSON)</button>
+<label class="btn glass" for="import-file" style="cursor:pointer">Import my list</label>
+<input id="import-file" type="file" accept="application/json,.json" data-import-list class="meta">
+<button class="btn glass" type="button" data-clear-data>Clear list, history &amp; settings</button></p>
+<p id="list-live" class="meta" role="status" aria-live="polite"></p>
+<p class="meta">Add titles from <a href="https://entoryx.bond/discover/">Discover</a> or the
+<a href="https://entoryx.bond/calendar/">release calendar</a>. Recently viewed is recorded when you
+follow a catalogue link from the home, Discover, Calendar, Timeline, Stats or this page.</p>
+</section>
+<style>a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html.reduce-motion *{transition:none!important;animation:none!important}</style>
 <div class="ad" data-ad-slot="footer" role="complementary" aria-label="Advertisement">Advertisement<small>Ad slot · footer</small></div>
 <footer class="site">
 <div class="frow"><span class="fl">ENT<b>ORYX</b></span></div>
-<nav><a href="https://entoryx.bond/movies/">Cinema</a><a href="https://entoryx.bond/series/">Series</a><a href="https://entoryx.bond/records/">Box Office</a><a href="https://entoryx.bond/live-tracker/">Live Tracker</a><a href="https://entoryx.bond/ott/">OTT</a><a href="https://entoryx.bond/celebrities/">Celebrities</a><a href="https://entoryx.bond/creators/">Creators</a><a href="https://entoryx.bond/music/">Music</a><a href="https://entoryx.bond/news/">News</a><a href="https://entoryx.bond/upcoming/">Upcoming</a><a href="https://entoryx.bond/search/">Search</a><a href="https://entoryx.bond/calendar/">Calendar</a><a href="https://entoryx.bond/rankings/">Rankings</a><a href="https://entoryx.bond/about/">About</a><a href="https://entoryx.bond/contact/">Contact</a><a href="https://entoryx.bond/terms/">Terms of Use</a><a href="https://entoryx.bond/privacy/">Privacy Policy</a><a href="https://awards.entoryx.bond/">Awards</a></nav>
+<nav><a href="https://entoryx.bond/movies/">Cinema</a><a href="https://entoryx.bond/series/">Series</a><a href="https://entoryx.bond/records/">Box Office</a><a href="https://entoryx.bond/live-tracker/">Live Tracker</a><a href="https://entoryx.bond/ott/">OTT</a><a href="https://entoryx.bond/celebrities/">Celebrities</a><a href="https://entoryx.bond/creators/">Creators</a><a href="https://entoryx.bond/music/">Music</a><a href="https://entoryx.bond/news/">News</a><a href="https://entoryx.bond/upcoming/">Upcoming</a><a href="https://entoryx.bond/search/">Search</a><a href="https://entoryx.bond/calendar/">Calendar</a><a href="https://entoryx.bond/discover/">Discover</a><a href="https://entoryx.bond/timeline/">Timeline</a><a href="https://entoryx.bond/stats/">Stats</a><a href="https://entoryx.bond/rankings/">Rankings</a><a href="https://entoryx.bond/about/">About</a><a href="https://entoryx.bond/contact/">Contact</a><a href="https://entoryx.bond/terms/">Terms of Use</a><a href="https://entoryx.bond/privacy/">Privacy Policy</a><a href="https://awards.entoryx.bond/">Awards</a></nav>
 <p class="src">ENTORYX — cinema, series, box office, music and creators in one catalogue.
 Data: Wikidata &amp; Wikipedia (CC0 / CC BY-SA), MusicBrainz core (CC0), TVmaze episode
 data (CC BY-SA); every figure carries the source and date stored with it. Static
@@ -60,5 +76,6 @@ snapshot generated 2026-12-11 from the ENTORYX catalogue.</p>
 <nav class="tabbar"><a class="" href="https://entoryx.bond/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Home</span></a><a class="" href="https://entoryx.bond/movies/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M3 15h18M8 4v16M16 4v16"/></svg><span>Movies</span></a><a class="" href="https://entoryx.bond/search/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span>Search</span></a><a class="" href="https://music.entoryx.bond/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg><span>Music</span></a><a class="on" href="https://entoryx.bond/saved/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Saved</span></a></nav>
 <div class="toast" role="status"></div>
 <script src="/assets/ads-config.js" defer></script>
+<script src="/assets/local-list.js" defer></script>
 </body>
 </html>
