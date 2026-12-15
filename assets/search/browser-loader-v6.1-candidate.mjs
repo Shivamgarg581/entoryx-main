@@ -1,4 +1,4 @@
-// Browser loader for SearcherV6.1 alias-word candidate.
+// Browser loader for SearcherV6.1 alias-word.
 // Round 5: copy of stream-ab3 browser-loader-v6.mjs, import repointed to the
 // checkpoint-local v6.1 searcher, candidate constants added, and an explicit
 // last-known-good pointer fallback added for G7 rehearsal (see below).
@@ -11,10 +11,10 @@
 // transferSize === 0 to detect them if exact metering is ever needed).
 import { SearcherV6 } from './search-v6.1-aliasword.mjs';
 
-export const BASE_VERSION = 'prototype-9-universal-eff7-20261215';
-export const BASE_PATH = 'https://search.entoryx.bond/candidate-r9-eff7-20261215/';
-export const CANDIDATE_VERSION = 'prototype-10-universal-eff7-20261215';
-export const CANDIDATE_PATH = 'https://search.entoryx.bond/candidate-r10-eff7-20261215/';
+export const BASE_VERSION = 'prototype-10-universal-eff7-20261215';
+export const BASE_PATH = 'https://search.entoryx.bond/candidate-r10-eff7-20261215/';
+export const CANDIDATE_VERSION = 'prototype-11-universal-eff7-20261215';
+export const CANDIDATE_PATH = 'https://search.entoryx.bond/candidate-r11-eff7-20261215/';
 
 export class SearchFetchError extends Error {
   constructor(path, status) {
