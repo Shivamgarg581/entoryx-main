@@ -5,3 +5,4 @@ Disallow: /search
 Disallow: /saved
 Sitemap: https://entoryx.bond/sitemap.xml
 Sitemap: https://entoryx.bond/sitemap-index.xml
+Sitemap: https://entoryx.bond/sitemap-books.xml
