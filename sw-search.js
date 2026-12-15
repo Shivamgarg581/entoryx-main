@@ -44,9 +44,9 @@ const INJECTED = (typeof self !== 'undefined' &&
                   self.__ENTORYX_SEARCH_SW_CONFIG__) || {};
 const CONFIG = Object.assign({
   BASES: [
-    { base: '/search/candidate-r7-eff7-20261215/',
+    { base: 'https://search.entoryx.bond/candidate-r7-eff7-20261215/',
       version: 'prototype-7-universal-eff7-20261215' },
-    { base: '/search/candidate-r8-eff7-20261215/',
+    { base: 'https://search.entoryx.bond/candidate-r8-eff7-20261215/',
       version: 'prototype-8-universal-eff7-20261215' },
   ],
   MAX_RUNTIME_ENTRIES: 800,
@@ -63,23 +63,23 @@ const precacheName = (b) => `${CACHE_PREFIX}precache-${b.version}`;
 const runtimeName = (b) => `${CACHE_PREFIX}runtime-${b.version}`;
 
 function searchUrl(base, path) {
-  return new URL(base.base + path, self.location.origin).href;
+  return new URL(path, base.base).href;
 }
 // Longest-prefix match so nested/overlapping bases route deterministically.
 function matchBase(url) {
-  if (url.origin !== self.location.origin) return null;
   let best = null;
   for (const b of CONFIG.BASES) {
-    if (url.pathname.startsWith(b.base) &&
-        (!best || b.base.length > best.base.length)) best = b;
+    const baseUrl = new URL(b.base, self.location.origin);
+    if (url.origin === baseUrl.origin &&
+        url.pathname.startsWith(baseUrl.pathname) &&
+        (!best || baseUrl.pathname.length > new URL(best.base, self.location.origin).pathname.length)) best = b;
   }
   return best;
 }
 function isPointerRequest(url) {
   if (url.origin !== self.location.origin) return false;
   // current.json lives one level above each versioned base: /search/current.json
-  return CONFIG.BASES.some(
-    (b) => url.pathname === b.base.replace(/[^/]+\/$/, '') + 'current.json');
+  return url.pathname === '/search/current.json';
 }
 function offlineResponse(pathname) {
   return new Response(
