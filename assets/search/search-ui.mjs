@@ -1,10 +1,7 @@
-// ENTORYX search UI. Wires the v6.1 loader (pointer + fallback) to the
-// search page: keyboard navigation, ARIA live announcements, error/partial
-// states, category + year filters. Pure helpers exported for Node tests;
-// DOM wiring only runs in a browser (guarded).
+// ENTORYX search UI (v6.1 loader; DOM wiring browser-guarded).
 //
 // Filters, honestly scoped to what the index actually carries:
-//  * Category: engine kindFilter (KINDS codes 0-19). Applied inside
+//  * Category: engine kindFilter (KINDS codes 0-20). Applied inside
 //    the engine, so it is exact.
 //  * Year: index entries carry a year but the engine has no year filter,
 //    so the UI fetches the top YEAR_FETCH_LIMIT (50) matches and filters
@@ -44,6 +41,7 @@ export const KIND_OPTIONS = [
   { value: 'podcast', label: 'Podcasts', kind: 'Podcast', kindFilter: 17 },
   { value: 'label', label: 'Labels', kind: 'Label', kindFilter: 18 },
   { value: 'author', label: 'Authors', kind: 'Author', kindFilter: 19 },
+  { value: 'venue', label: 'Venues', kind: 'Venue', kindFilter: 20 },
 ];
 
 /** Normalise a raw input value for searching / state decisions. */

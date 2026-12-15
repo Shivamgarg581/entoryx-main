@@ -11,10 +11,10 @@
 // transferSize === 0 to detect them if exact metering is ever needed).
 import { SearcherV6 } from './search-v6.1-aliasword.mjs';
 
-export const BASE_VERSION = 'prototype-13-universal-eff7-20261215';
-export const BASE_PATH = 'https://search.entoryx.bond/candidate-r13-eff7-20261215/';
-export const CANDIDATE_VERSION = 'prototype-14-universal-eff7-20261215';
-export const CANDIDATE_PATH = 'https://search.entoryx.bond/candidate-r14-eff7-20261215/';
+export const BASE_VERSION = 'prototype-14-universal-eff7-20261215';
+export const BASE_PATH = 'https://search.entoryx.bond/candidate-r14-eff7-20261215/';
+export const CANDIDATE_VERSION = 'prototype-15-universal-eff7-20261215';
+export const CANDIDATE_PATH = 'https://search.entoryx.bond/candidate-r15-eff7-20261215/';
 
 export class SearchFetchError extends Error {
   constructor(path, status) {

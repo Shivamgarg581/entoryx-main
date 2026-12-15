@@ -24,11 +24,11 @@
 
 export const KINDS = ['Movie', 'Person', 'Series', 'Song', 'Album', 'Artist', 'Company', 'OTT',
                       'Game', 'Anime', 'Manga', 'Character', 'Franchise', 'Esports', 'Comic', 'Book',
-                      'Event', 'Podcast', 'Label', 'Author'];
+                      'Event', 'Podcast', 'Label', 'Author', 'Venue'];
 export const F_ALIAS = 1, F_WORD = 2, F_PROVISIONAL = 4, F_HEADLINE = 8,
              F_WIKI = 16, F_JOINED = 32, F_ALIAS_WORD = 64;
-const KIND_PRIOR = [20, 8, 16, 6, 4, 7, 10, 12, 14, 14, 12, 16, 12, 12, 12, 11, 12, 10, 8, 9]; // v4 prior
-const KIND_PRIOR_V3 = [12, 10, 11, 4, 3, 5, 6, 7, 8, 8, 7, 9, 7, 7, 7, 6, 7, 6, 5, 6]; // headline prior
+const KIND_PRIOR = [20, 8, 16, 6, 4, 7, 10, 12, 14, 14, 12, 16, 12, 12, 12, 11, 12, 10, 8, 9, 10];
+const KIND_PRIOR_V3 = [12, 10, 11, 4, 3, 5, 6, 7, 8, 8, 7, 9, 7, 7, 7, 6, 7, 6, 5, 6, 6];
 const ARTICLES = new Set(['the', 'a', 'an']);
 const SPECIAL = { 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'đ': 'd',
                   'ł': 'l', 'þ': 'th', 'ð': 'd', 'ı': 'i' };
