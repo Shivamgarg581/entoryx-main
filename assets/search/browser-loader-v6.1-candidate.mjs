@@ -11,10 +11,10 @@
 // transferSize === 0 to detect them if exact metering is ever needed).
 import { SearcherV6 } from './search-v6.1-aliasword.mjs';
 
-export const BASE_VERSION = 'prototype-5-patched-staging';
-export const BASE_PATH = '/search/index-v5-patched/';
-export const CANDIDATE_VERSION = 'prototype-5-patched+aliasword-native-noascii-r6-eff7';
-export const CANDIDATE_PATH = '/search/candidate-noascii-r6-eff7/';
+export const BASE_VERSION = 'prototype-5-patched+aliasword-native-noascii-r6-eff7';
+export const BASE_PATH = '/search/candidate-noascii-r6-eff7/';
+export const CANDIDATE_VERSION = 'prototype-7-universal-eff7-20261215';
+export const CANDIDATE_PATH = '/search/candidate-r7-eff7-20261215/';
 
 export class SearchFetchError extends Error {
   constructor(path, status) {

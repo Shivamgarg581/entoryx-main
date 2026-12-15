@@ -37,11 +37,11 @@
 // The manifest is loaded once per session and reported separately
 // (searcher.manifestBytes), matching evaluate.py.
 
-export const KINDS = ['Movie', 'Person', 'Series', 'Song', 'Album'];
+export const KINDS = ['Movie', 'Person', 'Series', 'Song', 'Album', 'Artist', 'Company', 'OTT'];
 export const F_ALIAS = 1, F_WORD = 2, F_PROVISIONAL = 4, F_HEADLINE = 8,
              F_WIKI = 16, F_JOINED = 32, F_ALIAS_WORD = 64;
-const KIND_PRIOR = [20, 8, 16, 6, 4];            // v4 prior
-const KIND_PRIOR_V3 = [12, 10, 11, 4, 3];        // headline-fallback prior
+const KIND_PRIOR = [20, 8, 16, 6, 4, 7, 10, 12];            // v4 prior
+const KIND_PRIOR_V3 = [12, 10, 11, 4, 3, 5, 6, 7];        // headline-fallback prior
 const ARTICLES = new Set(['the', 'a', 'an']);
 const SPECIAL = { 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'đ': 'd',
                   'ł': 'l', 'þ': 'th', 'ð': 'd', 'ı': 'i' };

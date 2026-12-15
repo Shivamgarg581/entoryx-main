@@ -44,9 +44,10 @@ const INJECTED = (typeof self !== 'undefined' &&
                   self.__ENTORYX_SEARCH_SW_CONFIG__) || {};
 const CONFIG = Object.assign({
   BASES: [
-    { base: '/search/index-v5-patched/', version: 'prototype-5-patched-staging' },
     { base: '/search/candidate-noascii-r6-eff7/',
       version: 'prototype-5-patched+aliasword-native-noascii-r6-eff7' },
+    { base: '/search/candidate-r7-eff7-20261215/',
+      version: 'prototype-7-universal-eff7-20261215' },
   ],
   MAX_RUNTIME_ENTRIES: 800,
   PRECACHE: ['manifest_compact.json'],
