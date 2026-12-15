@@ -208,6 +208,8 @@ if (typeof document !== 'undefined') {
   let searcherPromise = null;
   let debounce = null;
   let seq = 0;
+  let pendingQuery = null; // query scheduled but not yet run
+  let searchingTimer = null;
 
   const ensureSearcher = () => (searcherPromise ??=
     loadSearcherViaPointerWithFallback(new URL(POINTER_URL, location.href).href, {
@@ -230,6 +232,8 @@ if (typeof document !== 'undefined') {
 
   function clearResults(message = '') {
     seq++; // invalidate any in-flight search so it cannot repaint
+    pendingQuery = null;
+    clearTimeout(searchingTimer);
     box.replaceChildren();
     box.removeAttribute('aria-busy');
     alertBox.textContent = '';
@@ -247,13 +251,25 @@ if (typeof document !== 'undefined') {
     if (yearInput) yearInput.removeAttribute('aria-invalid');
     syncUrl(query, kind, year.year);
     const mine = ++seq;
+    pendingQuery = null;
     box.setAttribute('aria-busy', 'true');
-    count.textContent = query ? `Searching for "${query}"…` : '';
+    // Keep previous results/count while searching; only show a
+    // "Searching…" status if this search is genuinely slow, so fast
+    // intermediate queries never flash count or empty-state UI.
+    clearTimeout(searchingTimer);
+    searchingTimer = setTimeout(() => {
+      if (mine === seq && query) count.textContent = `Searching for "${query}"…`;
+    }, 400);
     try {
       const searcher = await ensureSearcher();
       const r = await searcher.search(
         query, searchOptionsFor({ kind, year: year.year }));
       if (mine !== seq) return; // stale response, a newer query owns the UI
+      // A newer query is already scheduled (user still typing) or the
+      // input no longer matches: never paint its transient empty
+      // state / count — the settled query will render instead.
+      if (pendingQuery !== null || normalizeQuery(input.value) !== query) return;
+      clearTimeout(searchingTimer);
       const shown = applyYearFilter(r.results, year.year);
       box.replaceChildren();
       if (shown.length === 0) {
@@ -283,6 +299,7 @@ if (typeof document !== 'undefined') {
       alertBox.hidden = !note;
     } catch (err) {
       if (mine !== seq) return;
+      clearTimeout(searchingTimer);
       // Manifest/pointer failure with no fallback: visible, never silent.
       alertBox.textContent = 'Search is unavailable right now (index could not be loaded). ' +
         'Browse the hubs above, or try again when you are back online.';
@@ -307,7 +324,10 @@ if (typeof document !== 'undefined') {
         return;
       }
       if (immediate) run(normalizeQuery(input.value));
-      else debounce = setTimeout(() => run(normalizeQuery(input.value)), 250);
+      else {
+        pendingQuery = normalizeQuery(input.value);
+        debounce = setTimeout(() => run(normalizeQuery(input.value)), 250);
+      }
     } else {
       syncUrl(state === 'too-short' ? normalizeQuery(input.value) : '',
               kind, year.ok ? year.year : null);
