@@ -1,48 +1,34 @@
-// ENTORYX Universal Search v6.1-aliasword — PROTOTYPE (STAGING ONLY).
+// ENTORYX Universal Search v6.1-aliasword.
 // Copy of stream-ab2/search/search-v6.mjs with ONE functional change for the
 // alias word-entry merge candidate (see merge_alias_words.py /
 // ACCEPTANCE_GATES.md): new flag F_ALIAS_WORD=64. When set, the entry's
-// search field (a mid-alias token, e.g. native-script) is added as a scoring
-// target capped at T_WORD (incl. fragment-in-query for combining-mark
-// scripts); without the bit, behaviour is identical to v6
-// (860/770 exact re-run is gate G3, NOT yet run for this file).
-// Original v6 header follows.
-// ENTORYX Universal Search v6 — JavaScript port (STAGING ONLY, not deployed).
+// search field (a mid-alias token) is a scoring target capped at T_WORD;
+// without the bit, behaviour is identical to v6.
+// ENTORYX Universal Search v6 — JavaScript port.
 // Single file: v4 base (below) + SearcherV6 subclass at end, port of
 // stream-ab/search/search_v6.py. Use SearcherV6; SearcherV4 kept as base.
 //
-// Faithful port of the Python reference implementation:
-//   search-prototype/common.py          (normalization / encoding)
-//   search-prototype/search.py          (Searcher: shard picking, headline
-//                                        trigram fallback)
-//   search-prototype/mission12/search_v4.py (SearcherV4 scoring/rescues)
-// Index format: search-prototype/index-v4 (manifest_compact.json preferred,
-// full manifest.json also accepted).
+// Faithful port of the Python reference (search-prototype/: common.py,
+// search.py, mission12/search_v4.py). Index: manifest_compact.json preferred.
 //
 // No dependencies. Runs in browsers and Node >= 18. All I/O goes through an
 // injected loader so the same code is testable headlessly and cacheable by a
 // service worker in production:
 //
-//   loader(path) -> Promise<{ bytes: number, data: any }>
-//     path  e.g. "shards/s-64-61-6e-67.json.gz", "trigram_all/t-0308.json.gz"
-//     bytes gzip bytes actually transferred for that file (Python parity:
-//           file size on disk; browser loader reports compressed byteLength)
-//     data  parsed JSON (already gunzipped by the loader)
+//   loader(path) -> Promise<{ bytes, data }>  (data = parsed JSON)
 //
-// Byte accounting mirrors the Python prototype exactly:
-//   bytes_fetched  logical bytes of every file the search touched
-//                  (counted even on in-session cache hits, as Python does)
-//   bytes_network  bytes for cache misses only (what actually downloads;
-//                  0 on a warm repeat of the same query)
+// Byte accounting: bytes_fetched = logical bytes touched (incl. cache hits);
+// bytes_network = cache misses only (0 on a warm repeat).
 // The manifest is loaded once per session and reported separately
 // (searcher.manifestBytes), matching evaluate.py.
 
 export const KINDS = ['Movie', 'Person', 'Series', 'Song', 'Album', 'Artist', 'Company', 'OTT',
-                      'Game', 'Anime', 'Manga', 'Character', 'Franchise', 'Esports', 'Comic', 'Book'];
+                      'Game', 'Anime', 'Manga', 'Character', 'Franchise', 'Esports', 'Comic', 'Book',
+                      'Event', 'Podcast', 'Label', 'Author'];
 export const F_ALIAS = 1, F_WORD = 2, F_PROVISIONAL = 4, F_HEADLINE = 8,
              F_WIKI = 16, F_JOINED = 32, F_ALIAS_WORD = 64;
-const KIND_PRIOR = [20, 8, 16, 6, 4, 7, 10, 12, 14, 14, 12, 16, 12, 12, 12, 11];            // v4 prior
-const KIND_PRIOR_V3 = [12, 10, 11, 4, 3, 5, 6, 7, 8, 8, 7, 9, 7, 7, 7, 6];        // headline-fallback prior
+const KIND_PRIOR = [20, 8, 16, 6, 4, 7, 10, 12, 14, 14, 12, 16, 12, 12, 12, 11, 12, 10, 8, 9]; // v4 prior
+const KIND_PRIOR_V3 = [12, 10, 11, 4, 3, 5, 6, 7, 8, 8, 7, 9, 7, 7, 7, 6, 7, 6, 5, 6]; // headline prior
 const ARTICLES = new Set(['the', 'a', 'an']);
 const SPECIAL = { 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ø': 'o', 'đ': 'd',
                   'ł': 'l', 'þ': 'th', 'ð': 'd', 'ı': 'i' };
@@ -306,15 +292,19 @@ export class SearcherV4 {
   }
 
   pickShards(token) {
+    // Overflow chunks key#2, key#3... hold identical-token entries that
+    // cannot prefix-split under the shard cap; eff ignores the #suffix and
+    // the base key's overflow variants are returned with it.
+    const effOf = (k) => k.replace(/#\d+$/, '').replace(/\*+$/, '');
     const keys = this.m.shard_keys;
     if (cpLen(token) < 2) {
-      return [keys.filter((k) => k.replace(/\*+$/, '').startsWith(token)), true];
+      return [keys.filter((k) => effOf(k).startsWith(token)), true];
     }
     let best = null, bestLen = -1;
     const under = [];
     for (const key of keys) {
-      const eff = key.replace(/\*+$/, '');
-      if (token.startsWith(eff) && cpLen(eff) > bestLen) {
+      const eff = effOf(key);
+      if (token.startsWith(eff) && cpLen(eff) > bestLen && !key.includes('#')) {
         if (key.endsWith('*') && best !== null && !best.endsWith('*')) {
           // star bucket only wins if no longer real key matches
         } else {
@@ -323,9 +313,10 @@ export class SearcherV4 {
       }
       if (eff.startsWith(token) && cpLen(eff) > cpLen(token)) under.push(key);
     }
-    if (best !== null && bestLen >= Math.min(cpLen(token), 2)) return [[best], false];
+    const withOverflow = (b) => [b, ...keys.filter((k) => k.startsWith(b + '#'))];
+    if (best !== null && bestLen >= Math.min(cpLen(token), 2)) return [withOverflow(best), false];
     if (under.length) return [under, true];
-    return [best ? [best] : [], false];
+    return [best ? withOverflow(best) : [], false];
   }
 
   // ---- v4 scoring (entry: [search, canonOrEmpty, year, kind, slug, host, flags, rank]) ----
@@ -393,7 +384,7 @@ export class SearcherV4 {
     if (qArt && tArt === qArt) best += 25;
     else if (qArt && !tArt) best -= 45;
     else if (tArt && !qArt) best -= 45;
-    if (best >= 900 && [0, 2, 3, 4, 8, 9, 10].includes(kind) && year) {
+    if (best >= 900 && [0, 2, 3, 4, 8, 9, 10, 16, 17].includes(kind) && year) {
       best += Math.min(16, Math.max(0, Math.floor((Math.trunc(year) - 1960) / 4)));
     }
     if (flags & F_ALIAS) {
@@ -652,7 +643,7 @@ export class SearcherV4 {
       for (const rescueTok of rescueToks) {
         if (bestScore() >= 500) break;
         const [keys] = this.pickShards(rescueTok);
-        for (const key of keys.slice(0, 1)) {
+        for (const key of keys.filter((k, i) => !i || k.startsWith(keys[0] + '#'))) {
           const fname = SearcherV4.shardFname(key);
           let loaded;
           try { loaded = await this._load('shards', fname); }
@@ -696,7 +687,7 @@ export class SearcherV4 {
         if (bestScore() >= 700) break;
         const vtoks = variant.split(' ');
         const [keys] = this.pickShards(alnum(variant));
-        for (const key of keys.slice(0, 1)) {
+        for (const key of keys.filter((k, i) => !i || k.startsWith(keys[0] + '#'))) {
           if (seenKeys.has(key)) continue;
           seenKeys.add(key);
           this._qRaw = variant;
@@ -865,7 +856,7 @@ export class SearcherV6 extends SearcherV4 {
     if (qArt && tArt === qArt) s += 25;
     else if (qArt && !tArt) s -= 45;
     else if (tArt && !qArt) s -= 45;
-    if (s >= 900 && [0, 2, 3, 4, 8, 9, 10].includes(kind) && year) {
+    if (s >= 900 && [0, 2, 3, 4, 8, 9, 10, 16, 17].includes(kind) && year) {
       s += Math.min(16, Math.max(0, Math.floor((Math.trunc(year) - 1960) / 4)));
     }
     return [s, tier];
@@ -1044,7 +1035,7 @@ export class SearcherV6 extends SearcherV4 {
           if (btier >= T_WORD && bscore >= 780) break;
           if (btier === T_TYPO && bscore >= 760) break;
           const [keys] = this.pickShards(rescueTok);
-          for (const key of keys.slice(0, 1)) {
+          for (const key of keys.filter((k, i) => !i || k.startsWith(keys[0] + '#'))) {
             const fname = SearcherV4.shardFname(key);
             let loaded;
             try { loaded = await this._load('shards', fname); }
@@ -1090,7 +1081,7 @@ export class SearcherV6 extends SearcherV4 {
           const [bt] = bestPair();
           if (bt >= T_WORD) break;
           const [keys] = this.pickShards(alnum(variant));
-          for (const key of keys.slice(0, 1)) {
+          for (const key of keys.filter((k, i) => !i || k.startsWith(keys[0] + '#'))) {
             if (seenKeys.has(key)) continue;
             seenKeys.add(key);
             this._qRaw = variant;

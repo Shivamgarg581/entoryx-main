@@ -1,22 +1,16 @@
-// ENTORYX search UI — final staging package (P2-C round 2).
-// Wires the v6.1 loader (pointer + last-known-good fallback) to the search
-// page markup with keyboard navigation, ARIA live announcements and
-// error/partial states, plus category + year filters. Pure helpers are
-// exported for Node tests; DOM wiring only runs in a browser (guarded),
-// so importing in Node is safe.
+// ENTORYX search UI. Wires the v6.1 loader (pointer + fallback) to the
+// search page: keyboard navigation, ARIA live announcements, error/partial
+// states, category + year filters. Pure helpers exported for Node tests;
+// DOM wiring only runs in a browser (guarded).
 //
 // Filters, honestly scoped to what the index actually carries:
-//  * Category: engine kindFilter (KINDS codes 0-15 = Movie/Person/Series/
-//    Song/Album/Artist/Company/OTT/Game/Anime/Manga/Character/Franchise/
-//    Esports/Comic/Book). Applied inside the engine, so it is exact.
+//  * Category: engine kindFilter (KINDS codes 0-19). Applied inside
+//    the engine, so it is exact.
 //  * Year: index entries carry a year but the engine has no year filter,
 //    so the UI fetches the top YEAR_FETCH_LIMIT (50) matches and filters
 //    those by exact year. A match ranked below 50 will not appear; the
 //    page hint and the live announcement both say so.
-//  * Country / language: NOT offered. Index entries have no country or
-//    language field (entry format: search, canonical, year, kindIdx,
-//    slug, hostIdx, flags, rank), so such filters cannot be honoured
-//    and must not be faked.
+//  * Country / language: NOT offered (no such index field; must not be faked).
 import { loadSearcherViaPointerWithFallback, BASE_VERSION, BASE_PATH }
   from './browser-loader-v6.1-candidate.mjs';
 
@@ -46,6 +40,10 @@ export const KIND_OPTIONS = [
   { value: 'esports', label: 'Esports', kind: 'Esports', kindFilter: 13 },
   { value: 'comic', label: 'Comics', kind: 'Comic', kindFilter: 14 },
   { value: 'book', label: 'Books', kind: 'Book', kindFilter: 15 },
+  { value: 'event', label: 'Events', kind: 'Event', kindFilter: 16 },
+  { value: 'podcast', label: 'Podcasts', kind: 'Podcast', kindFilter: 17 },
+  { value: 'label', label: 'Labels', kind: 'Label', kindFilter: 18 },
+  { value: 'author', label: 'Authors', kind: 'Author', kindFilter: 19 },
 ];
 
 /** Normalise a raw input value for searching / state decisions. */
