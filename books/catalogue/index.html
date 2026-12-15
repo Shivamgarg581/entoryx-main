@@ -8,17 +8,17 @@
 <meta property="og:url" content="https://entoryx.bond/books/catalogue/"><meta property="og:image" content="https://entoryx.bond/assets/icons/icon-512.png">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="Books &amp; Authors Catalogue | ENTORYX">
 <meta name="twitter:description" content="Search 6608 book and author profiles on ENTORYX: notable books, their authors and screen adaptations.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Books & Authors Catalogue", "url": "https://entoryx.bond/books/catalogue/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Books & Authors Catalogue","url":"https://entoryx.bond/books/catalogue/"}</script>
 <meta name="theme-color" content="#0d0d14"><link rel="stylesheet" href="/assets/style.css">
 </head><body>
-<header><a href="https://entoryx.bond/">ENTORYX</a> · <a href="https://entoryx.bond/movies/">Movies</a> · <a href="https://entoryx.bond/series/">Series</a> · <a href="https://music.entoryx.bond/">Music</a> · <a href="/books/">Books</a></header>
+<header><a href="/">ENTORYX</a> · <a href="/movies/">Movies</a> · <a href="/series/">Series</a> · <a href="https://music.entoryx.bond/">Music</a> · <a href="/books/">Books</a></header>
 <main>
 <h1>Books &amp; Authors Catalogue</h1>
 <p>Search 6,608 book and author profiles on ENTORYX — notable books with screen adaptations, and their authors. Metadata from Wikidata (CC0) and Open Library (CC0); no cover art or book text.</p>
 <input id="q" type="search" placeholder="Search title or author…" style="width:100%;padding:.7em;font-size:1rem" aria-label="Search books and authors">
 <p id="n"></p><ul id="r"></ul>
 <script>
-let D=[];fetch('/books/catalogue.json').then(r=>r.json()).then(d=>{D=d.entries;show(D.slice(0,100));});
+let D=[];fetch('https://search.entoryx.bond/data/books-catalogue.json').then(r=>r.json()).then(d=>{D=d.entries;show(D.slice(0,100));});
 const q=document.getElementById('q'),r=document.getElementById('r'),n=document.getElementById('n');
 function show(list){n.textContent=list.length+' shown';r.innerHTML=list.map(e=>'<li><a href="'+e.u+'">'+e.t.replace(/</g,'&lt;')+'</a>'+(e.y?' ('+e.y+')':'')+' — '+e.a.replace(/</g,'&lt;')+'</li>').join('');}
 q.addEventListener('input',()=>{const s=q.value.trim().toLowerCase();if(!s){show(D.slice(0,100));return;}
