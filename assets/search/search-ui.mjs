@@ -193,6 +193,46 @@ export function announcement(count, query, top, opts = {}) {
   return top ? `${head} Top result: ${resultLabel(top)}.` : head;
 }
 
+
+/** Related-query suggestions for typo/partial rescue: shorter forms of
+ *  the query (drop last/first word, first word only, punctuation-free).
+ *  Never includes the query itself; each is >= MIN_QUERY_LENGTH. */
+export function relatedQueries(raw) {
+  const q = normalizeQuery(raw);
+  const words = q.split(' ').filter(Boolean);
+  const out = [];
+  const add = (s) => { s = normalizeQuery(s);
+    if (s.length >= MIN_QUERY_LENGTH && s.toLowerCase() !== q.toLowerCase()
+        && !out.some((x) => x.toLowerCase() === s.toLowerCase())) out.push(s); };
+  if (words.length > 1) { add(words.slice(0, -1).join(' ')); add(words[0]); add(words.slice(1).join(' ')); }
+  add(q.replace(/[^\p{L}\p{N} ]+/gu, ' '));
+  if (words.length === 1 && q.length > 4) add(q.slice(0, -1));
+  return out.slice(0, 4);
+}
+
+/** Per-kind counts of a result set, for disambiguation filter chips. */
+export function kindCounts(results) {
+  const by = new Map();
+  for (const r of results || []) {
+    const opt = KIND_OPTIONS.find((o) => o.kind === r.kind);
+    if (!opt) continue;
+    by.set(opt.value, (by.get(opt.value) || 0) + 1);
+  }
+  return [...by.entries()].map(([value, count]) => ({
+    value, count, label: KIND_OPTIONS.find((o) => o.value === value).label,
+  })).sort((a, b) => b.count - a.count);
+}
+
+/** Normalised titles appearing more than once (same name, different records). */
+export function duplicateTitles(results) {
+  const seen = new Map();
+  for (const r of results || []) {
+    const k = String(r.title || '').trim().toLowerCase();
+    if (k) seen.set(k, (seen.get(k) || 0) + 1);
+  }
+  return [...seen.entries()].filter(([, n]) => n > 1).map(([title]) => title);
+}
+
 export function partialNote(fetchErrors) {
   if (!fetchErrors || fetchErrors.length === 0) return '';
   return 'Some results could not be loaded (connection problem). ' +
@@ -207,6 +247,8 @@ if (typeof document !== 'undefined') {
   const count = document.getElementById('search-count');
   const box = document.getElementById('search-results');
   const alertBox = document.getElementById('search-alert');
+  const suggestBox = document.getElementById('search-suggest');
+  const clearBtn = document.getElementById('search-clear');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let searcherPromise = null;
   let debounce = null;
@@ -238,6 +280,7 @@ if (typeof document !== 'undefined') {
     pendingQuery = null;
     clearTimeout(searchingTimer);
     box.replaceChildren();
+    if (suggestBox) suggestBox.replaceChildren();
     box.removeAttribute('aria-busy');
     alertBox.textContent = '';
     alertBox.hidden = true;
@@ -283,20 +326,11 @@ if (typeof document !== 'undefined') {
           : `No results for "${query}".`;
         box.append(p);
       }
-      for (const res of shown) {
-        const a = document.createElement('a');
-        a.href = res.url || '#';
-        a.setAttribute('aria-label', resultLabel(res));
-        const tp = document.createElement('span'); tp.className = 'tp'; tp.textContent = res.kind || '';
-        const tt = document.createElement('span'); tt.className = 'tt'; tt.textContent = res.title;
-        tt.dir = 'auto'; // native-script / RTL titles render in their own direction
-        const tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = res.year || '';
-        a.append(tp, tt, tm);
-        box.append(a);
-      }
+      for (const res of shown) box.append(resultLink(res));
       count.textContent = announcement(shown.length, query, shown[0], {
         kind, year: year.year, fetchedCount: r.results.length,
       });
+      renderSuggestions(query, shown, searcher, mine);
       const note = partialNote(r.fetch_errors);
       alertBox.textContent = note;
       alertBox.hidden = !note;
@@ -310,6 +344,77 @@ if (typeof document !== 'undefined') {
       count.textContent = '';
     } finally {
       if (mine === seq) box.removeAttribute('aria-busy');
+    }
+  }
+
+
+  function resultLink(res) {
+    const a = document.createElement('a');
+    a.href = res.url || '#';
+    a.setAttribute('aria-label', resultLabel(res));
+    const tp = document.createElement('span'); tp.className = 'tp'; tp.textContent = res.kind || '';
+    const tt = document.createElement('span'); tt.className = 'tt'; tt.textContent = res.title;
+    tt.dir = 'auto';
+    const tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = res.year || '';
+    a.append(tp, tt, tm);
+    return a;
+  }
+
+  // Suggestions / disambiguation: kind filter chips when results span
+  // categories, a same-name note for duplicate titles, and related-query
+  // chips when few/no results (typo/partial rescue). On zero results the
+  // first related query is also tried and its top matches shown, clearly
+  // labelled as related — never counted as exact results.
+  async function renderSuggestions(query, shown, searcher, mine) {
+    if (!suggestBox) return;
+    suggestBox.replaceChildren();
+    const { kind } = currentFilters();
+    const counts = kindCounts(shown);
+    if (!kind && counts.length > 1) {
+      const p = document.createElement('p'); p.className = 'shnt';
+      p.textContent = 'Narrow by category: ';
+      for (const c of counts) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'schip';
+        b.textContent = `${c.label} (${c.count})`;
+        b.addEventListener('click', () => { if (kindSelect) kindSelect.value = c.value; schedule(true); });
+        p.append(b, document.createTextNode(' '));
+      }
+      suggestBox.append(p);
+    }
+    if (duplicateTitles(shown).length) {
+      const p = document.createElement('p'); p.className = 'shnt';
+      p.textContent = 'Same name, different records below — check the category and year to pick the right one.';
+      suggestBox.append(p);
+    }
+    if (shown.length < 3) {
+      const rel = relatedQueries(query);
+      if (rel.length) {
+        const p = document.createElement('p'); p.className = 'shnt';
+        p.textContent = shown.length ? 'Related searches: ' : 'Try a related search: ';
+        for (const rq of rel) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'schip'; b.textContent = rq;
+          b.addEventListener('click', () => { input.value = rq; input.focus(); schedule(true); });
+          p.append(b, document.createTextNode(' '));
+        }
+        suggestBox.append(p);
+      }
+      if (shown.length === 0 && rel.length && searcher) {
+        try {
+          const rr = await searcher.search(rel[0], searchOptionsFor({ kind, year: null }));
+          if (mine !== seq || normalizeQuery(input.value) !== query) return;
+          const top = (rr.results || []).slice(0, 5);
+          if (top.length) {
+            const h = document.createElement('p'); h.className = 'shnt';
+            h.textContent = `Related suggestions for \u201c${rel[0]}\u201d:`;
+            suggestBox.append(h);
+            const list = document.createElement('div'); list.className = 'sres';
+            for (const res of top) list.append(resultLink(res));
+            suggestBox.append(list);
+          }
+        } catch { /* related rescue is best-effort; exact state already shown */ }
+      }
     }
   }
 
@@ -346,7 +451,16 @@ if (typeof document !== 'undefined') {
     e.preventDefault();
     schedule(true);
   });
-  input.addEventListener('input', () => schedule(false));
+  const syncClear = () => { if (clearBtn) clearBtn.hidden = !input.value; };
+  input.addEventListener('input', () => { syncClear(); schedule(false); });
+  if (clearBtn) clearBtn.addEventListener('click', () => {
+    input.value = ''; syncClear(); input.focus(); schedule(true);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '')) {
+      e.preventDefault(); input.focus(); input.select();
+    }
+  });
   if (kindSelect) kindSelect.addEventListener('change', () => schedule(true));
   if (yearInput) {
     yearInput.addEventListener('input', () => {
@@ -391,6 +505,7 @@ if (typeof document !== 'undefined') {
   }
   if (initial.q) {
     input.value = initial.q;
+    if (clearBtn) clearBtn.hidden = false;
     if (queryState(initial.q) === 'ready') {
       if (initial.yearValid) run(initial.q);
       else clearResults(validateYear(initial.yearRaw).message);

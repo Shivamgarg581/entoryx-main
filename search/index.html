@@ -34,16 +34,18 @@
 <p class="lede">One search across films, series, music, artists, companies, OTT releases and people — filter by category or year, or browse the hubs: every record has its own page.</p>
 <form class="sform" id="search-form" role="search" action="/search/" method="get">
 <label class="slabel" for="search-input">Search films, series, music, artists, companies, OTT releases and people</label><input id="search-input" type="search" name="q"
-placeholder="Try a film, a series, a song, a name…" autocomplete="off" dir="auto" enterkeyhint="search" aria-controls="search-results" aria-describedby="search-hint search-count">
+placeholder="Try a film, a series, a song, a name…" autocomplete="off" dir="auto" enterkeyhint="search" aria-controls="search-results" aria-autocomplete="list" aria-describedby="search-hint search-count">
+<button id="search-clear" class="btn" type="button" hidden aria-label="Clear search">Clear</button>
 <button class="btn pri" type="submit">Search</button>
 <div class="sfilters">
 <div class="sfield"><label class="slabel" for="search-kind">Category</label><select id="search-kind" name="kind"><option value="">All categories</option><option value="movie">Movies</option><option value="person">People</option><option value="series">Series</option><option value="song">Songs</option><option value="album">Albums</option><option value="artist">Artists</option><option value="company">Companies</option><option value="ott">OTT</option></select></div>
 <div class="sfield"><label class="slabel" for="search-year">Year</label><input id="search-year" type="number" name="year" min="1000" max="2100" step="1" inputmode="numeric" placeholder="e.g. 2016" autocomplete="off" aria-describedby="search-year-hint"></div>
 </div></form>
-<p class="shnt" id="search-hint">Type at least two characters, or press Search. Use the down arrow key to move into the results; arrow, Home, End and Page keys move within them; Escape returns to the search box.</p>
+<p class="shnt" id="search-hint">Type at least two characters, or press Search. Suggestions appear as you type; use the down arrow key to move into the results; arrow, Home, End and Page keys move within them; Escape returns to the search box.</p>
 <p class="shnt" id="search-year-hint">Year filters the top 50 matches for your search, so a match ranked below that will not appear. Leave it blank to search all years.</p>
 <div class="scount" id="search-count" role="status" aria-live="polite" aria-atomic="true"></div>
 <div class="salert" id="search-alert" role="alert" hidden></div>
+<div id="search-suggest" aria-label="Related suggestions"></div>
 <div class="sres" id="search-results" role="region" aria-label="Search results"></div>
 <p class="sattr">Search data: catalogue data from Wikidata (CC0) and MusicBrainz core data (CC0). Some search aliases are derived from Wikipedia and kept in a separate CC BY-SA layer.</p>
 <noscript><p class="nores">Search needs JavaScript. Browse the hubs above — every record has its own page.</p></noscript></section>
@@ -100,6 +102,7 @@ snapshot generated 2026-12-11 from the ENTORYX catalogue.</p>
 .tabbar a{min-height:48px;justify-content:center}
 @media(max-width:640px){.sform{flex-direction:column}.sform .btn{justify-content:center;min-height:50px}.sfilters{flex-direction:column}.sfield:first-child,.sfield:last-child{flex:none;max-width:none;width:100%}}
 @media(prefers-reduced-motion:reduce){.btn.pri:hover{transform:none}.sres a,.tabbar a,.pillnav a{transition:none}}
+#search-suggest{max-width:860px}.schip{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font:600 14px inherit;cursor:pointer;margin:2px 0}.schip:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}#search-clear{min-height:50px}@media(max-width:640px){#search-input{font-size:16px}}
 </style>
 </body>
 </html>
