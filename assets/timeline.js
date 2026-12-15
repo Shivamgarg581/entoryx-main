@@ -55,7 +55,7 @@
       }).join("") + "</ol>";
   }
 
-  fetch("/assets/timeline-data.json").then(function (r) {
+  fetch("https://search.entoryx.bond/data/timeline-data.json").then(function (r) {
     if (!r.ok) throw new Error("timeline " + r.status);
     return r.json();
   }).then(function (data) { DATA = data; fillPicks(); })

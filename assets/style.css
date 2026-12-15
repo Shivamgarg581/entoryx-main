@@ -362,3 +362,6 @@ html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!im
 .artfill.g23{background:radial-gradient(120% 140% at 15% 10%,hsl(345 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(55 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(345 45% 16%),hsl(55 50% 10%))}
 
 .artfill[style]{background:radial-gradient(120% 140% at 15% 10%,hsl(var(--a) 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(var(--b) 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(var(--a) 45% 16%),hsl(var(--b) 50% 10%))}
+
+svg.u{fill:none;stroke:currentColor;stroke-width:2}
+.facts{border-collapse:collapse}.facts th,.facts td{padding:.45rem .9rem .45rem 0;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.08)}

@@ -1,4 +1,4 @@
-/* ENTORYX Discover: filter + explainable random pick over /assets/discover-data.json */
+/* ENTORYX Discover: filter + explainable random pick over https://search.entoryx.bond/data/discover-data.json */
 (function () {
   "use strict";
   var grid = document.getElementById("discover-grid");
@@ -134,7 +134,7 @@
     wireSave(pickEl);
   }
 
-  fetch("/assets/discover-data.json").then(function (r) {
+  fetch("https://search.entoryx.bond/data/discover-data.json").then(function (r) {
     if (!r.ok) throw new Error("pool " + r.status);
     return r.json();
   }).then(function (data) {
