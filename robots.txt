@@ -7,3 +7,5 @@ Sitemap: https://entoryx.bond/sitemap.xml
 Sitemap: https://entoryx.bond/sitemap-index.xml
 Sitemap: https://entoryx.bond/sitemap-books.xml
 Sitemap: https://entoryx.bond/podcasts/sitemap.xml
+Sitemap: https://entoryx.bond/sitemap-esports.xml
+Sitemap: https://entoryx.bond/sitemap-comics.xml
