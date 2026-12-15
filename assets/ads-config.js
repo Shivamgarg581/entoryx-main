@@ -237,49 +237,6 @@ var AD_SLOTS = {
   dots.forEach(function (d, i) { d.addEventListener("click", function () { go(i); }); });
   if (slides.length) restart();
 
-  /* ---------------- search page ------------------------------------ */
-  var sInput = document.getElementById("search-input"), sResults = document.getElementById("search-results"), sCount = document.getElementById("search-count");
-  if (sInput && sResults) {
-    var indexLoaded = false, indexLoading = false;
-    function runSearch(fromSubmit) {
-      var qRaw = sInput.value.trim();
-      var q = qRaw.toLowerCase();
-      if (!q) {
-        sResults.innerHTML = "";
-        if (sCount) sCount.textContent = fromSubmit ? "Please type a film, series, song or name first — the search box is empty." : "";
-        return;
-      }
-      if (!window.ENTORYX_INDEX) {
-        if (!indexLoading) {
-          indexLoading = true;
-          var sc = document.createElement("script");
-          sc.src = "/assets/search-index.js";
-          sc.onload = function () { indexLoaded = true; runSearch(); };
-          sc.onerror = function () { if (sCount) sCount.textContent = "Search index could not be loaded."; };
-          document.head.appendChild(sc);
-        }
-        if (sCount) sCount.textContent = "Loading the catalogue index…";
-        return;
-      }
-      var hits = [];
-      for (var i = 0; i < window.ENTORYX_INDEX.length && hits.length < 60; i++) {
-        var e = window.ENTORYX_INDEX[i];
-        if (e[0].toLowerCase().indexOf(q) !== -1) hits.push(e);
-      }
-      if (sCount) sCount.textContent = hits.length ? (hits.length + (hits.length === 60 ? "+" : "") + " match(es) in the indexed catalogue") : "No matches in the indexed catalogue — try the browse sections.";
-      sResults.innerHTML = hits.length ? hits.map(function (e) {
-        return '<a href="' + esc(e[2]) + '"><span class="tp">' + esc(e[3]) + '</span><span class="tt">' + esc(e[0]) + '</span><span class="tm">' + esc(e[1] || "") + "</span></a>";
-      }).join("") : '<div class="nores">No results for &ldquo;' + esc(qRaw) + '&rdquo; in the indexed catalogue. Check the spelling, or browse the Movies, Series, Music and Celebrities sections.</div>';
-    }
-    sInput.addEventListener("input", function () { runSearch(false); });
-    try {
-      var q0 = new URLSearchParams(window.location.search).get("q");
-      if (q0) { sInput.value = q0; runSearch(false); }
-    } catch (e) { /* older browser: manual typing still works */ }
-    var form = document.getElementById("search-form");
-    if (form) form.addEventListener("submit", function (ev) { ev.preventDefault(); runSearch(true); });
-  }
-
   /* ---------------- boot ------------------------------------------- */
   paintToggles();
   renderYourList();
