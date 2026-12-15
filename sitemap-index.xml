@@ -116,4 +116,8 @@
     <loc>https://awards.entoryx.bond/sitemap.xml</loc>
     <lastmod>2026-12-12</lastmod>
   </sitemap>
+  <sitemap>
+    <loc>https://companies.entoryx.bond/sitemap.xml</loc>
+    <lastmod>2026-12-15</lastmod>
+  </sitemap>
 </sitemapindex>
