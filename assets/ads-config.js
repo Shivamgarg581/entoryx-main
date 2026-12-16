@@ -402,5 +402,5 @@ function render(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",render);else render();
 }catch(e){}})();
 
-/* ENTORYX designed title-card layer (2026-12-16): honest CSS card on bare detail pages only; central file on companies host (capacity); no-op where artwork/designed card held. */
+/* ENTORYX designed title-card layer v1 (2026-12-16): honest CSS card on bare detail pages only; central file on companies host (capacity); no-op where artwork/designed card held. */
 (function(){var s=document.createElement("script");s.src="https://companies.entoryx.bond/assets/dcard.js";s.defer=true;document.head.appendChild(s);})();
