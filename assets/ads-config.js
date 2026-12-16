@@ -22,7 +22,7 @@ var AD_SLOTS = {
 (function () {
   "use strict";
 
-  /* ---------------- ads loader (activates only with an ID) -------- */
+  /* ads loader (activates only with an ID) */
   function initAds() {
     var slots = document.querySelectorAll(".ad[data-ad-slot]");
     if (!slots.length) return;
@@ -49,7 +49,7 @@ var AD_SLOTS = {
     });
   }
 
-  /* ---------------- local stores ---------------------------------- */
+  /* local stores */
   var FKEY = "entoryx:favs", LKEY = "entoryx:later", CKEY = "entoryx:collections";
   function read(k, dflt) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? dflt : v; } catch (e) { return dflt; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -64,7 +64,7 @@ var AD_SLOTS = {
 
   function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
 
-  /* ---------------- favourite / watch-later toggles --------------- */
+  /* favourite / watch-later toggles */
   function paintToggles() {
     document.querySelectorAll(".tgl,.mini").forEach(function (b) {
       var list = read(b.dataset.kind === "fav" ? FKEY : LKEY, []);
@@ -101,7 +101,7 @@ var AD_SLOTS = {
     });
   });
 
-  /* ---------------- collections ----------------------------------- */
+  /* collections */
   var modal = null, pendingItem = null;
   function closeModal() { if (modal) { modal.classList.remove("open"); pendingItem = null; } }
   function openCollections(item) {
@@ -156,7 +156,7 @@ var AD_SLOTS = {
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
-  /* ---------------- share ------------------------------------------ */
+  /* share */
   document.querySelectorAll(".share-btn").forEach(function (b) {
     b.addEventListener("click", function () {
       var data = { title: document.title, url: location.href };
@@ -166,7 +166,7 @@ var AD_SLOTS = {
     });
   });
 
-  /* ---------------- home: Your List panel -------------------------- */
+  /* home: Your List panel */
   function renderYourList() {
     var box = document.getElementById("yourlist-items");
     if (!box) return;
@@ -185,7 +185,7 @@ var AD_SLOTS = {
     box.innerHTML = html || '<p class="yl-empty">Nothing saved yet — tap ♥ Favourite or + Watch Later on any title and it will appear here.</p>';
   }
 
-  /* ---------------- saved page ------------------------------------- */
+  /* saved page */
   function renderSaved() {
     var root = document.getElementById("saved-root");
     if (!root) return;
@@ -221,7 +221,7 @@ var AD_SLOTS = {
     });
   }
 
-  /* ---------------- hero cycling ----------------------------------- */
+  /* hero cycling */
   var slides = document.querySelectorAll(".hero-slide"), dots = document.querySelectorAll(".hdot"), cur = 0, timer = null;
   function go(n) {
     if (!slides.length) return;
@@ -237,7 +237,7 @@ var AD_SLOTS = {
   dots.forEach(function (d, i) { d.addEventListener("click", function () { go(i); }); });
   if (slides.length) restart();
 
-  /* ---------------- boot ------------------------------------------- */
+  /* boot */
   paintToggles();
   renderYourList();
   renderSaved();
@@ -256,7 +256,7 @@ var AD_SLOTS = {
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
-  /* ---------------- settings: text size + motion ----------------- */
+  /* settings: text size + motion */
   var settings = read(SKEY, {});
   function applySettings() {
     document.documentElement.classList.toggle("bigtext", settings.text === "large");
@@ -286,7 +286,7 @@ var AD_SLOTS = {
   });
   applySettings();
 
-  /* ---------------- recently viewed ------------------------------ */
+  /* recently viewed */
   var tgl = document.querySelector(".tgl[data-slug]");
   if (tgl) {
     var item = { slug: tgl.getAttribute("data-slug"), title: tgl.getAttribute("data-title"),
@@ -311,7 +311,7 @@ var AD_SLOTS = {
     }
   }
 
-  /* ---------------- browse filter bars --------------------------- */
+  /* browse filter bars */
   document.querySelectorAll(".filterbar").forEach(function (bar) {
     var grid = bar.parentElement.querySelector(".grid");
     if (!grid) return;
@@ -355,7 +355,7 @@ var AD_SLOTS = {
     apply();
   });
 
-  /* ---------------- shortcuts + back to top ---------------------- */
+  /* shortcuts + back to top */
   document.addEventListener("keydown", function (e) {
     if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
     var t = e.target, tag = (t && t.tagName) || "";
@@ -401,3 +401,6 @@ function render(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",render);else render();
 }catch(e){}})();
+
+/* ENTORYX designed title-card layer (2026-12-16): honest CSS card on bare detail pages only; central file on companies host (capacity); no-op where artwork/designed card held. */
+(function(){var s=document.createElement("script");s.src="https://companies.entoryx.bond/assets/dcard.js";s.defer=true;document.head.appendChild(s);})();
