@@ -44,10 +44,10 @@ const INJECTED = (typeof self !== 'undefined' &&
                   self.__ENTORYX_SEARCH_SW_CONFIG__) || {};
 const CONFIG = Object.assign({
   BASES: [
-    { base: 'https://search.entoryx.bond/candidate-r20-eff7-20261215/',
-      version: 'prototype-20-universal-eff7-20261215' },
     { base: 'https://search.entoryx.bond/candidate-r21-eff7-20261215/',
       version: 'prototype-21-universal-eff7-20261215' },
+    { base: 'https://search.entoryx.bond/candidate-r22-eff7-20261215/',
+      version: 'prototype-22-universal-eff7-20261215' },
   ],
   MAX_RUNTIME_ENTRIES: 800,
   PRECACHE: ['manifest_compact.json'],
