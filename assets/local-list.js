@@ -1,18 +1,4 @@
-/* ENTORYX unified saved list (entoryx-unified-saved-v2, 2026-12-15).
-Browser-only (localStorage), no account, nothing uploaded.
-Unifies the two pre-existing main-origin stores so every saved item
-shows in one list across categories:
-- detail-page buttons (assets/ads-config.js): entoryx:favs,
-entoryx:later, entoryx:collections, entoryx:recent
-items {slug,title,url,type}
-- Discover/Calendar list (this file, v1): entoryx.favourites.v1,
-entoryx.watchlater.v1, entoryx.recent.v1, entoryx.settings.v1
-items {url,title,meta,added}
-Reads merge both (deduped by URL); remove/clear act on both.
-localStorage is per-origin: items saved on a section subdomain
-(e.g. movies.entoryx.bond) cannot be read here directly — use that
-section's "Export my list" and Import below to bring them in;
-section exports (favourites/watchlater/collections) are accepted. */
+/* ENTORYX unified saved list: browser-only, no account. Merges detail-page and Discover stores, deduped by normalised URL; per-origin storage, export/import moves lists between sections. */
 (function () {
 "use strict";
 var KEYS = {
@@ -67,12 +53,40 @@ added: item.added || item.viewed || ""
 };
 }
 /* Merged, deduped view of one list across both stores. */
+/* s121 structured: normalised-URL dedupe + cleaned titles */
+function normUrl(u) {
+try { var x = new URL(u); if (!/(^|\.)entoryx\.bond$/.test(x.hostname)) return "";
+x.protocol = "https:"; x.hash = "";
+if (!/\.[a-z0-9]+$/i.test(x.pathname) && x.pathname.slice(-1) !== "/") x.pathname += "/";
+return x.href; } catch (e) { return ""; }
+}
+function cleanTitle(raw) {
+var ta = document.createElement("textarea"); ta.innerHTML = String(raw || "");
+var s = ta.value.replace(/\s+/g, " ").trim().replace(/\s*\|\s*ENTORYX\s*$/i, "");
+if (s.length > 55 && s.indexOf(" \u00b7 ") > 0) s = s.split(" \u00b7 ")[0].trim();
+s = s.replace(/\s+(19|20)\d{2}$/, "");
+for (var n = Math.floor(s.length / 2); n >= 3; n--) {
+var p = s.slice(0, n);
+if (s.slice(n).trim().indexOf(p.trim()) === 0 && p.trim().length >= 3) {
+s = p.trim().replace(/\s+(19|20)\d{2}$/, ""); break;
+}
+}
+return s.slice(0, 140).trim();
+}
 function unified(name) {
 var seen = {}, out = [];
-readRaw(KEYS[name]).concat(LEGACY[name] ? readRaw(LEGACY[name]) : [])
+var extra = [];
+if (name === "recent") {
+try { var v2 = JSON.parse(window.localStorage.getItem("entoryx:recent.v2") || "null");
+if (v2 && Array.isArray(v2.items)) extra = v2.items; } catch (e) {}
+}
+extra.concat(readRaw(KEYS[name]), LEGACY[name] ? readRaw(LEGACY[name]) : [])
 .forEach(function (x) {
-if (!valid(x) || seen[x.url]) return;
-seen[x.url] = true; out.push(normalize(x));
+if (!x || typeof x.url !== "string") return;
+var url = normUrl(x.url), title = cleanTitle(x.title);
+if (!url || !title || seen[url]) return;
+seen[url] = true;
+var item = normalize(x); item.url = url; item.title = title; out.push(item);
 });
 return out;
 }
@@ -112,7 +126,17 @@ function recordRecent(item) {
 if (!valid(item)) return;
 var list = readRaw(KEYS.recent).filter(function (x) { return x.url !== item.url; });
 list.unshift({ url: item.url, title: item.title, meta: item.meta || "", viewed: new Date().toISOString() });
-write(KEYS.recent, list.slice(0, RECENT_CAP));
+list = list.slice(0, RECENT_CAP);
+write(KEYS.recent, list);
+write("entoryx:recent.v2", { v: 2, items: list.map(function (x) {
+return { url: normUrl(x.url), title: cleanTitle(x.title), type: typeOf(x),
+slug: x.slug || "", viewedAt: x.viewed || "" };
+}) });
+}
+function clearRecent() {
+[KEYS.recent, LEGACY.recent, "entoryx:recent.v2"].forEach(function (k) {
+try { window.localStorage.removeItem(k); } catch (e) {}
+});
 }
 function exportData() {
 return {
@@ -155,6 +179,7 @@ counts.collections = cols.length;
 return { ok: true, counts: counts };
 }
 function clearAll() {
+try { window.localStorage.removeItem("entoryx:recent.v2"); } catch (e) {}
 [KEYS, LEGACY].forEach(function (set) {
 Object.keys(set).forEach(function (k) {
 try { window.localStorage.removeItem(set[k]); } catch (e) {}
@@ -164,7 +189,7 @@ try { window.localStorage.removeItem(set[k]); } catch (e) {}
 
 window.EntoryxList = {
 KEYS: KEYS, LEGACY_KEYS: LEGACY, read: readRaw, toggle: toggle, has: has,
-recordRecent: recordRecent, exportData: exportData, importData: importData,
+recordRecent: recordRecent, clearRecent: clearRecent, exportData: exportData, importData: importData,
 clearAll: clearAll, collections: collections,
 favourites: function () { return unified("favourites"); },
 watchlater: function () { return unified("watchlater"); },
@@ -270,6 +295,13 @@ announce(res.ok ? "Imported. Favourites: " + res.counts.favourites + ", Watch La
 renderSaved(); renderRecent();
 });
 });
+document.querySelectorAll("[data-clear-recent]").forEach(function (btn) {
+btn.addEventListener("click", function () {
+clearRecent();
+if (window.Entoryx121) window.Entoryx121.clearRecent();
+renderRecent(); announce("Recently Viewed cleared.");
+});
+});
 document.querySelectorAll("[data-clear-data]").forEach(function (btn) {
 btn.addEventListener("click", function () {
 if (!window.confirm("Clear your ENTORYX list, history and settings stored in this browser? This cannot be undone.")) return;
@@ -303,8 +335,11 @@ document.addEventListener("click", function (ev) {
 var a = ev.target.closest ? ev.target.closest("a[href]") : null;
 if (!a) return;
 var href = a.getAttribute("href") || "";
-if (!/^https:\/\/[a-z0-9.-]*entoryx\.bond\/(movie|series|person|ott|franchise|music-artist|song|album)\//.test(href)) return;
-var title = (a.textContent || "").trim().replace(/\s+/g, " ").slice(0, 120);
+if (!/^https:\/\/[a-z0-9.-]*entoryx\.bond\/(movie|series|person|ott|franchise|music-artist|song|album|company|game|book|author|podcast|anime|manga|character|comic|esports|label|venue|event|festival|concert|ceremony|category)\//.test(href)) return;
+var field = a.querySelector(".ct,.tt,h3,[data-title]");
+var title = cleanTitle(a.getAttribute("data-title") ||
+(field ? (field.getAttribute("data-title") || field.textContent) : "") ||
+a.getAttribute("aria-label") || "");
 if (title) recordRecent({ url: href, title: title });
 });
 

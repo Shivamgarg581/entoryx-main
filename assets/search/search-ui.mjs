@@ -1,13 +1,4 @@
-// ENTORYX search UI (v6.1 loader; DOM wiring browser-guarded).
-//
-// Filters, honestly scoped to what the index actually carries:
-//  * Category: engine kindFilter (KINDS codes 0-20). Applied inside
-//    the engine, so it is exact.
-//  * Year: index entries carry a year but the engine has no year filter,
-//    so the UI fetches the top YEAR_FETCH_LIMIT (50) matches and filters
-//    those by exact year. A match ranked below 50 will not appear; the
-//    page hint and the live announcement both say so.
-//  * Country / language: NOT offered (no such index field; must not be faked).
+// ENTORYX search UI: category filter exact in-engine; year filters top matches (labelled); no country/language field, never faked.
 import { loadSearcherViaPointerWithFallback, BASE_VERSION, BASE_PATH }
   from './browser-loader-v6.1-candidate.mjs';
 
@@ -199,6 +190,24 @@ export function announcement(count, query, top, opts = {}) {
 }
 
 
+
+/** Display label for a result kind, falling back to its URL section. */
+export function kindDisplayLabel(res) {
+  const opt = KIND_OPTIONS.find((o) => o.kind === res.kind);
+  if (opt) return opt.label.replace(/s$/, '');
+  const m = String(res.url || '').match(/entoryx\.bond\/([^/]+)\//);
+  const byPath = { movie: 'Movie', series: 'Series', person: 'Person', song: 'Song',
+    album: 'Album', 'music-artist': 'Artist', company: 'Company', ott: 'OTT',
+    game: 'Game', anime: 'Anime', manga: 'Manga', character: 'Character',
+    franchise: 'Franchise', esports: 'Esports', comic: 'Comic', book: 'Book',
+    event: 'Event', podcast: 'Podcast', label: 'Label', author: 'Author',
+    venue: 'Venue', ceremony: 'Ceremony', category: 'Award category' };
+  return (m && byPath[m[1]]) || 'ENTORYX';
+}
+export const EMPTY_HINT = 'Search movies, series, people, songs, albums, artists, ' +
+  'companies, OTT, games, anime, manga, characters, franchises, esports, comics, ' +
+  'books, events, podcasts, labels, authors and venues.';
+
 /** Related-query suggestions for typo/partial rescue: shorter forms of
  *  the query (drop last/first word, first word only, punctuation-free).
  *  Never includes the query itself; each is >= MIN_QUERY_LENGTH. */
@@ -328,8 +337,21 @@ if (typeof document !== 'undefined') {
         p.className = 'nores';
         p.textContent = year.year
           ? `No results for "${query}" from ${year.year} among the top ${YEAR_FETCH_LIMIT} matches.`
-          : `No results for "${query}".`;
+          : `No results for "${query}". Try a different spelling, a shorter search, or another category.`;
         box.append(p);
+        const hint = document.createElement('p'); hint.className = 'shnt';
+        hint.textContent = EMPTY_HINT; box.append(hint);
+        if (kind || year.year) {
+          const clr = document.createElement('button');
+          clr.type = 'button'; clr.className = 'schip';
+          clr.textContent = 'Clear category & year filters';
+          clr.addEventListener('click', () => {
+            if (kindSelect) kindSelect.value = '';
+            if (yearInput) yearInput.value = '';
+            schedule(true); input.focus();
+          });
+          box.append(clr);
+        }
       }
       for (const res of shown) box.append(resultLink(res));
       count.textContent = announcement(shown.length, query, shown[0], {
@@ -357,7 +379,7 @@ if (typeof document !== 'undefined') {
     const a = document.createElement('a');
     a.href = res.url || '#';
     a.setAttribute('aria-label', resultLabel(res));
-    const tp = document.createElement('span'); tp.className = 'tp'; tp.textContent = res.kind || '';
+    const tp = document.createElement('span'); tp.className = 'tp'; tp.textContent = kindDisplayLabel(res); /* s121 labels */
     const tt = document.createElement('span'); tt.className = 'tt'; tt.textContent = res.title;
     tt.dir = 'auto';
     const tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = res.year || '';
@@ -447,7 +469,7 @@ if (typeof document !== 'undefined') {
       if (state === 'too-short') {
         debounce = setTimeout(() => clearResults(TOO_SHORT_HINT), immediate ? 0 : 250);
       } else {
-        clearResults('');
+        clearResults(EMPTY_HINT);
       }
     }
   }
