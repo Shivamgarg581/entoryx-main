@@ -23,15 +23,8 @@
 .fx-card a:hover,.fx-list a:hover{text-decoration:underline}.fx-src{font-size:12.5px;color:var(--mut2);margin-top:8px}
 .fx-list{list-style:none;margin:10px 0}.fx-list li{padding:10px 0;border-bottom:1px solid var(--line)}
 .fx-tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-bottom:8px}
-.fx-tools{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin:20px 0;max-width:900px}
-.fx-tools label{display:block;font-weight:700;margin-bottom:6px}.fx-tools select{width:100%;padding:12px;border-radius:12px;background:#171724;color:var(--txt);border:1px solid var(--line);font-size:15px}
-.fx-btn{padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);cursor:pointer;font-weight:700}
-.fx-btn:hover,.fx-btn:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.fx-presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.fx-presets button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--txt);cursor:pointer}
 table.fx{width:100%;border-collapse:collapse;margin:14px 0}table.fx th,table.fx td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 table.fx th{color:var(--mut)} .fx-scroll{overflow-x:auto}
-.fx-graph text{fill:var(--txt);font-size:11px}.fx-graph .edge{stroke:rgba(255,255,255,.18);stroke-width:1}
-.fx-graph .filmnode{fill:#8b5cf6}.fx-graph .personnode{fill:#e7c66a}.fx-graph a:hover text,.fx-graph a:focus text{text-decoration:underline;fill:var(--gold)}
 @media(max-width:640px){.fx-grid{grid-template-columns:1fr}table.fx th,table.fx td{padding:8px 6px;font-size:14px}}
 </style>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://entoryx.bond/"},{"@type":"ListItem","position":2,"name":"ENTORYX Pulse","item":"https://entoryx.bond/pulse/"},{"@type":"ListItem","position":1,"name":"Ramayana: Part 1","url":"https://movies9.entoryx.bond/movie/ramayana-part-1/"},{"@type":"ListItem","position":2,"name":"Gunmaaster G9","url":"https://movies9.entoryx.bond/movie/gunmaaster-g9/"},{"@type":"ListItem","position":3,"name":"Aakasamlo Oka Tara","url":"https://movies9.entoryx.bond/movie/aakasamlo-oka-tara/"},{"@type":"ListItem","position":4,"name":"Yeh Prem Mol Liya","url":"https://movies9.entoryx.bond/movie/yeh-prem-mol-liya/"},{"@type":"ListItem","position":5,"name":"O.M: Operation Mole","url":"https://movies9.entoryx.bond/movie/om-operation-mole/"}]}]</script>
@@ -84,7 +77,7 @@ table.fx th{color:var(--mut)} .fx-scroll{overflow-x:auto}
 </tbody></table></div>
 <p class="meta">Explore the catalogue's connections in <a href="/connect/">ENTORYX Connect</a>, or set two films side by side in the <a href="/compare/">Compare tool</a>.</p>
 
-<footer class="site">
+<section class="sec"><h2>Forecast &amp; tools</h2><p class="meta">Dated releases: next 24h 15 · 7d 35 · 30d 126 · 12mo 437 (OTT reported = speculative). <a href="/forecast/">Release forecast</a> · <a href="/forecast/christmas-2026/">Christmas 2026</a> · <a href="/tools/">Mood/platform/genre tools &amp; countdowns</a></p></section><section class="sec" data118-assistant><h2>Catalogue assistant</h2><p class="meta">Deterministic rules over held ENTORYX data — <b>not an LLM</b>, no live web, every answer explains its filters. Try: “Hindi comedy from the 1990s”, “what is releasing this week”, “more like a film you love”, “countdown to Emily in Paris Season 6”.</p><form class="sform"><label class="slabel" for="ask118">Ask the catalogue</label><input id="ask118" type="search" placeholder="e.g. feel-good Hindi films" autocomplete="off"><button class="btn pri" type="submit">Ask</button></form><p><button type="button" class="btn glass" data118-example="what is releasing this week">Releasing this week</button> <button type="button" class="btn glass" data118-example="feel-good Hindi films">Feel-good Hindi</button> </p><div data118-out aria-live="polite"></div></section><footer class="site">
 <div class="frow"><span class="fl">ENT<b>ORYX</b></span></div>
 <nav><a href="/movies/">Cinema</a><a href="/series/">Series</a><a href="/records/">Box Office</a><a href="/live-tracker/">Live Tracker</a><a href="/ott/">OTT</a><a href="/celebrities/">Celebrities</a><a href="/creators/">Creators</a><a href="/music/">Music</a><a href="/news/">News</a><a href="/calendar/">Calendar</a><a href="/rankings/">Rankings</a><a href="/pulse/">Pulse</a><a href="/connect/">Connect</a><a href="/compare/">Compare</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms of Use</a><a href="/privacy/">Privacy Policy</a><a href="https://awards.entoryx.bond/">Awards</a></nav>
 <p class="src">ENTORYX — cinema, series, box office, music and creators in one catalogue.
@@ -96,5 +89,5 @@ snapshot generated 2026-12-11 from the ENTORYX catalogue.</p>
 <nav class="tabbar"><a href="/"><span>Home</span></a><a href="/movies/"><span>Movies</span></a><a href="/pulse/"><span>Pulse</span></a><a href="/search/"><span>Search</span></a><a href="/saved/"><span>Saved</span></a></nav>
 <div class="toast" role="status"></div>
 <script src="/assets/ads-config.js" defer></script>
-</body>
+<script src="https://search.entoryx.bond/assets/tools118.js" defer></script></body>
 </html>

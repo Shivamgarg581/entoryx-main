@@ -13,9 +13,6 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://entoryx.bond/assets/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Search | ENTORYX">
-<meta name="twitter:description" content="Search films, series, games, anime, manga, comics, books, authors, music, artists, labels, podcasts, events, companies, OTT and people on ENTORYX.">
-<meta name="twitter:image" content="https://entoryx.bond/assets/icons/icon-512.png">
 <meta name="robots" content="noindex">
 
 <meta name="theme-color" content="#0d0d14">
@@ -48,7 +45,7 @@ placeholder="Try a film, game, anime, song, podcast, name…" autocomplete="off"
 <div id="search-suggest" aria-label="Related suggestions"></div>
 <div class="sres" id="search-results" role="region" aria-label="Search results"></div>
 <p class="sattr">Search data: catalogue data from Wikidata (CC0) and MusicBrainz core data (CC0). Some search aliases are derived from Wikipedia and kept in a separate CC BY-SA layer.</p>
-<noscript><p class="nores">Search needs JavaScript. Browse the hubs above — every record has its own page.</p></noscript></section>
+<section class="sec" data118-assistant><h2>Catalogue assistant</h2><p class="meta">Deterministic rules over held ENTORYX data — <b>not an LLM</b>, no live web, every answer explains its filters. Try: “Hindi comedy from the 1990s”, “what is releasing this week”, “more like a film you love”, “countdown to Emily in Paris Season 6”.</p><form class="sform"><label class="slabel" for="ask118">Ask the catalogue</label><input id="ask118" type="search" placeholder="e.g. feel-good Hindi films" autocomplete="off"><button class="btn pri" type="submit">Ask</button></form><p><button type="button" class="btn glass" data118-example="what is releasing this week">Releasing this week</button> <button type="button" class="btn glass" data118-example="feel-good Hindi films">Feel-good Hindi</button> </p><div data118-out aria-live="polite"></div></section><noscript><p class="nores">Search needs JavaScript. Browse the hubs above — every record has its own page.</p></noscript></section>
 
 <div class="ad" data-ad-slot="footer" role="complementary" aria-label="Advertisement">Advertisement<small>Ad slot · footer</small></div>
 <footer class="site">
@@ -64,11 +61,7 @@ snapshot generated 2026-12-11 from the ENTORYX catalogue.</p>
 <div class="toast" role="status"></div>
 <script src="/assets/ads-config.js" defer></script>
 <script type="module" src="/assets/search/search-ui.mjs"></script>
-<style>/* Search-page scoped styles. Contrast fix: white text on the brand
-   gradient (#8b5cf6/#ec4899) is 4.23/3.53 (fails WCAG AA normal
-   text), so every white-on-gradient surface on this page uses
-   #7c3aed→#db2777 (5.70/4.60, AA pass). Gradient TEXT on dark
-   (.brand b, footer .fl b) keeps the brand gradient. */
+<style>
 .btn.pri,.dock .logo,.avatar,.pillnav a.on,.navchip.on{background:linear-gradient(135deg,#7c3aed,#db2777)}
 .skip{position:absolute;left:-9999px;top:0;background:#1d1d2b;color:#fff;padding:12px 18px;border-radius:0 0 12px 0;z-index:99}
 .skip:focus{left:0}
@@ -104,5 +97,5 @@ snapshot generated 2026-12-11 from the ENTORYX catalogue.</p>
 @media(prefers-reduced-motion:reduce){.btn.pri:hover{transform:none}.sres a,.tabbar a,.pillnav a{transition:none}}
 #search-suggest{max-width:860px}.schip{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font:600 14px inherit;cursor:pointer;margin:2px 0}.schip:focus-visible{outline:3px solid #c4b5fd;outline-offset:2px}#search-clear{min-height:50px}@media(max-width:640px){#search-input{font-size:16px}}
 </style>
-</body>
+<script src="https://search.entoryx.bond/assets/tools118.js" defer></script></body>
 </html>
