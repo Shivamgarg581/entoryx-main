@@ -1,9 +1,9 @@
 (function(){try{
 "use strict";if(window.__e121)return;window.__e121=1;
-var NAV=[["Watch",[["Movies","/movies/"],["Series","/series/"],["OTT","/ott/"],["Upcoming","/upcoming/"],["Calendar","/calendar/"],["Discover","/discover/"]]],
+var NAV=[["Watch",[["Movies","/movies/"],["Series","/series/"],["OTT","/ott/"],["Upcoming","/upcoming/"],["Calendar","/calendar/"],["Discover","/discover/"],["K-Drama","/kdrama/"],["Drama","/drama/"],["Adult-rated (18+)","/adult-rated/"]]],
 ["People & Music",[["Celebrities","/celebrities/"],["Creators","/creators/"],["Music","https://music.entoryx.bond/"],["Podcasts","/podcasts/"]]],
 ["More divisions",[["Games","/games/"],["Esports","/esports/"],["Anime","/anime/"],["Manga","/manga/"],["Comics","/comics/"],["Books","/books/"],["Companies","https://companies.entoryx.bond/"],["Awards","https://awards.entoryx.bond/"]]],
-["Trending & tools",[["Pulse","/pulse/"],["News","/news/"],["Markets","/markets/"],["Politics","/politics/"],["Forecast","/forecast/"],["Rankings","/rankings/"],["Search","/search/"],["Your List","/saved/"]]]];
+["Trending & tools",[["Today","/today/"],["Trending","/trending/"],["World","/world/"],["Pulse","/pulse/"],["News","/news/"],["Markets","/markets/"],["Politics","/politics/"],["Forecast","/forecast/"],["Rankings","/rankings/"],["Search","/search/"],["Your List","/saved/"]]]];
 NAV.forEach(function(g){g[1].forEach(function(l){if(l[1].charAt(0)==="/")l[1]="https://entoryx.bond"+l[1]})});
 var TYPES={movie:"Movie",series:"Series",person:"Person",song:"Song",album:"Album","music-artist":"Artist",artist:"Artist",company:"Company",ceremony:"Ceremony",category:"Award category",concert:"Concert",event:"Event",festival:"Festival",game:"Game",book:"Book",author:"Author",podcast:"Podcast",anime:"Anime",manga:"Manga",franchise:"Franchise",ott:"OTT",character:"Character",comic:"Comic",esports:"Esports",label:"Label",venue:"Venue"};
 function read(k){try{var v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch(e){return[]}}
