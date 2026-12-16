@@ -369,3 +369,35 @@ var AD_SLOTS = {
   document.body.appendChild(top);
   window.addEventListener("scroll", function () { top.classList.toggle("show", window.scrollY > 700); }, { passive: true });
 })();
+
+/* ENTORYX regional house promo + share (free, no paid ads) */
+(function(){try{
+var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||""),lang=(navigator.language||"en").toLowerCase();
+var region=/Kolkata|Calcutta/.test(tz)||lang.indexOf("-in")>0?"India":/Seoul/.test(tz)||lang.indexOf("ko")===0?"Korea":/Tokyo/.test(tz)||lang.indexOf("ja")===0?"Japan":/London|Europe/.test(tz)?"UK & Europe":/America|Toronto|Vancouver/.test(tz)?"US & Hollywood":"Global";
+var picks={
+"India":[["King — 24 Dec","Shah Rukh Khan's next, release & booking updates","https://movies9.entoryx.bond/movie/king/"],["December OTT releases","Every confirmed premiere this month","https://entoryx.bond/ott/december-2026/"],["Trending in India","Pulse: what India is searching","https://entoryx.bond/pulse/"]],
+"US & Hollywood":[["Avengers: Doomsday","Release dates by country","https://movies9.entoryx.bond/movie/avengers-doomsday/"],["Dune: Part Three","18 Dec — dates & previews","https://movies9.entoryx.bond/movie/dune-part-three/"],["Forecast","Next 24h to 12 months of releases","https://entoryx.bond/forecast/"]],
+"Korea":[["December OTT releases","Korean & global premieres","https://entoryx.bond/ott/december-2026/"],["Discover","Find your next series or film","https://entoryx.bond/discover/"],["Pulse","Trending now, source-labelled","https://entoryx.bond/pulse/"]],
+"Japan":[["Anime & manga","Series, films and adaptations","https://entoryx.bond/discover/"],["December OTT releases","This month's premieres","https://entoryx.bond/ott/december-2026/"],["Pulse","Trending now, source-labelled","https://entoryx.bond/pulse/"]],
+"UK & Europe":[["December OTT releases","Emily in Paris S6 and more","https://entoryx.bond/ott/december-2026/"],["Forecast","Upcoming releases near you","https://entoryx.bond/forecast/"],["Pulse","Trending now, source-labelled","https://entoryx.bond/pulse/"]],
+"Global":[["Trending upcoming movies","Doomsday, Dune, King and more","https://entoryx.bond/pulse/"],["December OTT releases","Confirmed premieres worldwide","https://entoryx.bond/ott/december-2026/"],["Discover ENTORYX","Movies, games, anime, music","https://entoryx.bond/discover/"]]};
+function render(){
+ if(document.querySelector(".promo"))return;
+ var host=document.querySelector("main")||document.body; if(!host)return;
+ var s=document.createElement("section");s.className="promo";s.setAttribute("aria-label","ENTORYX picks for your region");
+ var cards=(picks[region]||picks.Global).map(function(p){return '<a href="'+p[2]+'?utm_source=entoryx-promo&utm_medium=house&utm_campaign=regional"><b>'+p[0]+'</b>'+p[1]+'</a>'}).join("");
+ s.innerHTML="<h2>ENTORYX picks for "+region+"</h2><p>Free to explore — new movies & OTT premieres for your region. No paid promotion.</p><div class=cards>"+cards+"</div>";
+ var bar=document.createElement("div");bar.className="sharebar";
+ var url=encodeURIComponent(location.href.split("?")[0]+"?utm_source=share&utm_medium=organic"),title=encodeURIComponent(document.title+" — ENTORYX");
+ bar.innerHTML="<button type=button class=share-btn>Share</button>"
+ +'<a target=_blank rel="noopener" href="https://wa.me/?text='+title+"%20"+url+'">WhatsApp</a>'
+ +'<a target=_blank rel="noopener" href="https://twitter.com/intent/tweet?text='+title+"&url="+url+'">X</a>'
+ +'<a target=_blank rel="noopener" href="https://t.me/share/url?url='+url+"&text="+title+'">Telegram</a>'
+ +'<a target=_blank rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+url+'">Facebook</a>';
+ s.appendChild(bar);
+ bar.querySelector(".share-btn").addEventListener("click",function(){var d={title:document.title,text:document.title+" — ENTORYX",url:location.href.split("?")[0]+"?utm_source=share&utm_medium=organic"};if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(d.url);});
+ var anchor=document.querySelector(".ad[data-ad-slot=leaderboard]");
+ if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(s,anchor.nextSibling);else host.appendChild(s);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",render);else render();
+}catch(e){}})();
