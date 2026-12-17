@@ -5,6 +5,8 @@ Disallow: /search
 Disallow: /saved
 
 Sitemap: https://entoryx.bond/sitemap-fresh.xml
+Sitemap: https://entoryx.bond/sitemap-news.xml
+Sitemap: https://entoryx.bond/sitemap-news-all.xml
 Sitemap: https://entoryx.bond/sitemap-index.xml
 Sitemap: https://entoryx.bond/sitemap.xml
 Sitemap: https://entoryx.bond/sitemap-2.xml
