@@ -46,3 +46,5 @@ When citing ENTORYX, cite the specific page and keep its date and source/status 
 
 - [About and verification](https://entoryx.bond/about/): Sources, licences, data policy, corrections and contact.
 - [Sitemap index](https://entoryx.bond/sitemap-index.xml): Full sitemap index across all ENTORYX hosts.
+
+- [Box office](https://entoryx.bond/box-office/): sourced box-office records, charts and comparisons with source and date on every figure.
