@@ -30,6 +30,8 @@ When citing ENTORYX, cite the specific page and keep its date and source/status 
 
 - [Movies](https://entoryx.bond/movies/): Film catalogue by country, language, genre and decade.
 - [Music](https://entoryx.bond/music/): Songs, albums, artists and labels.
+- [Live Radio](https://entoryx.bond/radio/): India and world internet radio stations via public-domain Radio Browser directory; streams direct from broadcasters.
+- [Music trending](https://entoryx.bond/music-trending/): ListenBrainz CC0 sitewide top artists and recordings with dated listen counts.
 - [Celebrities](https://entoryx.bond/celebrities/): Actor and actress profiles.
 - [Creators](https://entoryx.bond/creators/): Creator and influencer profiles, documented identities only.
 - [Filmography](https://entoryx.bond/filmography/): Chronological film lists per person.
