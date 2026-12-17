@@ -1,0 +1,36 @@
+/* ENTORYX UI Cards — hub pages: cards, not single-line lists. Dark cinematic identity preserved. */
+:root{--uc-bg:#0b0714;--uc-panel:rgba(255,255,255,.045);--uc-panel2:rgba(255,255,255,.07);--uc-line:rgba(255,255,255,.12);--uc-text:#f5f1ff;--uc-muted:#c9c0dd;--uc-accent:#a855f7;--uc-accent2:#ec4899;--uc-radius:18px}
+body.uc-page{background:radial-gradient(900px 500px at 80% -10%,rgba(168,85,247,.22),transparent 60%),radial-gradient(700px 420px at 0% 0%,rgba(236,72,153,.14),transparent 55%),var(--uc-bg);color:var(--uc-text)}
+.uc-wrap{max-width:1220px;margin:0 auto;padding:28px 20px 64px}
+.uc-wrap h1{font-size:clamp(30px,4.6vw,52px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 14px;max-width:20ch}
+.uc-wrap h2{font-size:clamp(22px,3vw,32px);line-height:1.15;margin:0 0 18px;display:flex;align-items:center;gap:12px}
+.uc-wrap h2::before{content:"";width:6px;height:1.1em;border-radius:99px;background:linear-gradient(180deg,var(--uc-accent),var(--uc-accent2));flex:none}
+.uc-wrap h3{font-size:19px;margin:22px 0 10px}
+.uc-wrap p,.uc-wrap li{color:var(--uc-muted);line-height:1.65;font-size:16.5px}
+.uc-lead{font-size:18px!important;max-width:72ch;background:var(--uc-panel);border:1px solid var(--uc-line);border-radius:var(--uc-radius);padding:18px 20px}
+.uc-section{background:var(--uc-panel);border:1px solid var(--uc-line);border-radius:22px;padding:24px;margin:22px 0;backdrop-filter:blur(6px)}
+.uc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:16px 0}
+.uc-card{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(160deg,var(--uc-panel2),rgba(255,255,255,.025));border:1px solid var(--uc-line);border-radius:var(--uc-radius);padding:18px;text-decoration:none;color:var(--uc-text);transition:transform .18s ease,border-color .18s ease,background .18s ease;min-height:92px}
+.uc-card:hover{transform:translateY(-3px);border-color:rgba(236,72,153,.55)}
+.uc-card:focus-visible{outline:3px solid var(--uc-accent2);outline-offset:2px}
+.uc-ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,var(--uc-accent),var(--uc-accent2))}
+.uc-card:nth-child(3n+2) .uc-ico{background:linear-gradient(135deg,#2563eb,#06b6d4)}
+.uc-card:nth-child(3n) .uc-ico{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.uc-card b{display:block;font-size:16.5px;line-height:1.35;color:var(--uc-text)}
+.uc-card span{display:block;margin-top:5px;font-size:14px;line-height:1.5;color:var(--uc-muted)}
+.uc-chips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.uc-chip{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;border:1px solid var(--uc-line);background:var(--uc-panel2);color:var(--uc-text);text-decoration:none;font-size:14.5px;font-weight:600}
+.uc-chip:hover{border-color:rgba(236,72,153,.6)}
+.uc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:18px 0}
+.uc-stat{background:linear-gradient(160deg,rgba(168,85,247,.18),rgba(236,72,153,.08));border:1px solid var(--uc-line);border-radius:var(--uc-radius);padding:18px}
+.uc-stat b{display:block;font-size:28px;line-height:1.1}
+.uc-stat span{color:var(--uc-muted);font-size:13.5px}
+.uc-wrap table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--uc-line);border-radius:16px;background:var(--uc-panel);font-size:15px}
+.uc-wrap th,.uc-wrap td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+.uc-wrap th{background:rgba(168,85,247,.16);color:var(--uc-text)}
+.uc-wrap tr:last-child td{border-bottom:0}
+.uc-tablewrap{overflow-x:auto;border-radius:16px;margin:16px 0}
+.uc-wrap a{color:#e9d5ff}
+.uc-wrap img{max-width:100%;height:auto;border-radius:14px}
+@media(max-width:640px){.uc-wrap{padding:18px 14px 48px}.uc-section{padding:18px 15px;border-radius:18px}.uc-grid{grid-template-columns:1fr}.uc-card{min-height:0}.uc-wrap table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.uc-card{transition:none}.uc-card:hover{transform:none}}
