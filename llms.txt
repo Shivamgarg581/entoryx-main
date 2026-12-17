@@ -1,5 +1,5 @@
 # ENTORYX
-> Worldwide entertainment database: movies, series, OTT releases, box office, music and creators. Figures carry source and date; reported dates are labelled.
+> ENTORYX (entoryx.bond) is an independent entertainment catalogue and reference website, not a trading or stock-market indicator. Worldwide entertainment database: movies, series, OTT releases, box office, music and creators. Catalogue census 16 December 2026: 188,326 film pages, 13,763 series pages, 337,046 people pages, 47,689 song pages. Figures carry source and date; reported dates are labelled.
 
 ## Key hubs
 - [Home](https://entoryx.bond/)
