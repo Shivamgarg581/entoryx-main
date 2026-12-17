@@ -3,14 +3,15 @@ Allow: /
 Disallow: /admin
 Disallow: /search
 Disallow: /saved
-Sitemap: https://entoryx.bond/sitemap.xml
+
+Sitemap: https://entoryx.bond/sitemap-fresh.xml
 Sitemap: https://entoryx.bond/sitemap-index.xml
+Sitemap: https://entoryx.bond/sitemap.xml
 Sitemap: https://entoryx.bond/sitemap-2.xml
 Sitemap: https://entoryx.bond/sitemap-books.xml
 Sitemap: https://entoryx.bond/podcasts/sitemap.xml
 Sitemap: https://entoryx.bond/sitemap-esports.xml
 Sitemap: https://entoryx.bond/sitemap-comics.xml
-Sitemap: https://entoryx.bond/sitemap-fresh.xml
 
 # Search/citation crawlers explicitly allowed
 User-agent: OAI-SearchBot
@@ -21,4 +22,3 @@ User-agent: Claude-SearchBot
 Allow: /
 User-agent: Bingbot
 Allow: /
-Sitemap: https://entoryx.bond/sitemap-news.xml
