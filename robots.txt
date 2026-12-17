@@ -11,3 +11,13 @@ Sitemap: https://entoryx.bond/podcasts/sitemap.xml
 Sitemap: https://entoryx.bond/sitemap-esports.xml
 Sitemap: https://entoryx.bond/sitemap-comics.xml
 Sitemap: https://entoryx.bond/sitemap-fresh.xml
+
+# Search/citation crawlers explicitly allowed
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Bingbot
+Allow: /

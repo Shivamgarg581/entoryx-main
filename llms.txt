@@ -1,0 +1,14 @@
+# ENTORYX
+> Worldwide entertainment database: movies, series, OTT releases, box office, music and creators. Figures carry source and date; reported dates are labelled.
+
+## Key hubs
+- [Home](https://entoryx.bond/)
+- [Today](https://entoryx.bond/today/)
+- [Trending](https://entoryx.bond/trending/)
+- [OTT releases](https://entoryx.bond/ott/)
+- [OTT December 2026](https://entoryx.bond/ott/december-2026/)
+- [OTT January 2027](https://entoryx.bond/ott/january-2027/)
+- [News](https://entoryx.bond/news/)
+- [Filmography](https://entoryx.bond/filmography/)
+- [Compare](https://entoryx.bond/compare/)
+- [About and verification](https://entoryx.bond/about/)
