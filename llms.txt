@@ -1,14 +1,48 @@
 # ENTORYX
-> ENTORYX (entoryx.bond) is an independent entertainment catalogue and reference website, not a trading or stock-market indicator. Worldwide entertainment database: movies, series, OTT releases, box office, music and creators. Catalogue census 16 December 2026: 188,326 film pages, 13,763 series pages, 337,046 people pages, 47,689 song pages. Figures carry source and date; reported dates are labelled.
 
-## Key hubs
-- [Home](https://entoryx.bond/)
-- [Today](https://entoryx.bond/today/)
-- [Trending](https://entoryx.bond/trending/)
-- [OTT releases](https://entoryx.bond/ott/)
-- [OTT December 2026](https://entoryx.bond/ott/december-2026/)
-- [OTT January 2027](https://entoryx.bond/ott/january-2027/)
-- [News](https://entoryx.bond/news/)
-- [Filmography](https://entoryx.bond/filmography/)
-- [Compare](https://entoryx.bond/compare/)
-- [About and verification](https://entoryx.bond/about/)
+> Worldwide entertainment database: movies, series, OTT releases, box office, music and creators. Figures carry source and date; reported dates are labelled reported and are not presented as confirmed. ENTORYX (entoryx.bond) is an independent entertainment catalogue, not a trading or stock-market indicator. ENTORYX is a catalogue only: no streaming, downloads or paid promotion.
+
+Base URL: https://entoryx.bond/
+
+Catalogue counts (sitemap census, 16 December 2026): 188,326 film pages, 13,763 series pages, 337,046 people pages, 47,689 song pages, 27,752 recorded award wins. Pageviews are never presented as search volume. Box-office figures keep their source, date and verification status; artwork is licence-verified or a labelled designed title card. Sources and licences: Wikidata (CC0), Wikipedia prose (CC BY-SA, separated layer), MusicBrainz core data (CC0), TVmaze episode data (CC BY-SA). No paid APIs are used.
+
+When citing ENTORYX, cite the specific page and keep its date and source/status labels (confirmed vs reported) intact.
+
+## Today and trending
+
+- [Home](https://entoryx.bond/): Trending picks, India box office, OTT premieres and catalogue counts, updated daily.
+- [Today](https://entoryx.bond/today/): Dated, sourced trending updates across entertainment, music, cricket, technology and markets.
+- [Trending by region](https://entoryx.bond/trending/): Regional trending movies, series, songs and creators with source and period on every figure; not a worldwide popularity ranking.
+- [World](https://entoryx.bond/world/): Region-by-region entertainment sections, source- and date-labelled.
+- [Pulse](https://entoryx.bond/pulse/): Trending topics and advance-booking tracking with dated evidence.
+- [News](https://entoryx.bond/news/): Sourced, dated entertainment news articles.
+
+## Releases and OTT
+
+- [OTT releases](https://entoryx.bond/ott/): OTT premieres by platform with confirmed/reported status labels.
+- [OTT December 2026](https://entoryx.bond/ott/december-2026/): December 2026 premieres in date order by platform.
+- [OTT January 2027](https://entoryx.bond/ott/january-2027/): January 2027 premieres in date order by platform.
+- [Release calendar](https://entoryx.bond/calendar/): Cinema, series and OTT premieres by month with status filters.
+- [Upcoming](https://entoryx.bond/upcoming/): Upcoming movies by year and industry, TBA titles included and labelled.
+- [Forecast](https://entoryx.bond/forecast/): Dated release and event forecasts with sources.
+
+## Catalogue hubs
+
+- [Movies](https://entoryx.bond/movies/): Film catalogue by country, language, genre and decade.
+- [Music](https://entoryx.bond/music/): Songs, albums, artists and labels.
+- [Celebrities](https://entoryx.bond/celebrities/): Actor and actress profiles.
+- [Creators](https://entoryx.bond/creators/): Creator and influencer profiles, documented identities only.
+- [Filmography](https://entoryx.bond/filmography/): Chronological film lists per person.
+- [Compare](https://entoryx.bond/compare/): Side-by-side catalogue comparisons, no declared winner.
+- [K-Drama](https://entoryx.bond/kdrama/): Korean drama profiles and releases.
+- [Drama](https://entoryx.bond/drama/): World drama profiles and releases.
+- [Games](https://entoryx.bond/games/): Game profiles from open sources.
+- [Anime](https://entoryx.bond/anime/): Anime catalogue.
+- [Markets](https://entoryx.bond/markets/): Dated crypto, share-market and gold/silver snapshots; not financial advice.
+- [Catalogue stats](https://entoryx.bond/stats/): Catalogue counts by language, country, genre and decade; catalogue counts, not worldwide totals.
+- [Free tools](https://entoryx.bond/tools/): Free catalogue tools.
+
+## About and verification
+
+- [About and verification](https://entoryx.bond/about/): Sources, licences, data policy, corrections and contact.
+- [Sitemap index](https://entoryx.bond/sitemap-index.xml): Full sitemap index across all ENTORYX hosts.

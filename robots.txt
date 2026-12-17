@@ -13,12 +13,53 @@ Sitemap: https://entoryx.bond/podcasts/sitemap.xml
 Sitemap: https://entoryx.bond/sitemap-esports.xml
 Sitemap: https://entoryx.bond/sitemap-comics.xml
 
-# Search/citation crawlers explicitly allowed
+# Search/citation crawlers explicitly allowed.
+# NOTE: a named group replaces the * group for that agent, so the
+# /admin, /search and /saved disallows must be repeated in every group.
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin
+Disallow: /search
+Disallow: /saved
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /search
+Disallow: /saved
+
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin
+Disallow: /search
+Disallow: /saved
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /search
+Disallow: /saved
+
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /admin
+Disallow: /search
+Disallow: /saved
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin
+Disallow: /search
+Disallow: /saved
+
 User-agent: Bingbot
 Allow: /
+Disallow: /admin
+Disallow: /search
+Disallow: /saved
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin
+Disallow: /search
+Disallow: /saved
