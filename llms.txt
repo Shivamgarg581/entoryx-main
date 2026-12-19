@@ -52,3 +52,19 @@ When citing ENTORYX, cite the specific page and keep its date and source/status 
 - [All news sitemap](https://entoryx.bond/sitemap-news-all.xml): Every ENTORYX news article.
 
 - [Box office](https://entoryx.bond/box-office/): sourced box-office records, charts and comparisons with source and date on every figure.
+
+## Regions, people and countries
+
+- [Trending in India](https://entoryx.bond/trending/india/): Dated regional movies, OTT, songs and people updates, source-labelled.
+- [Trending in Hollywood & US](https://entoryx.bond/trending/hollywood/): Dated regional movies, OTT, songs and people updates, source-labelled.
+- [Trending in Korea](https://entoryx.bond/trending/korea/): Dated regional movies, OTT, songs and people updates, source-labelled.
+- [Trending in Japan](https://entoryx.bond/trending/japan/): Dated regional movies, OTT, songs and people updates, source-labelled.
+- [Trending in UK & Europe](https://entoryx.bond/trending/uk-europe/): Dated regional movies, OTT, songs and people updates, source-labelled.
+- [Trending in Latin America](https://entoryx.bond/trending/latin-america/): Dated regional movies, OTT, songs and people updates, source-labelled.
+- [Trending in Middle East](https://entoryx.bond/trending/middle-east/): Dated regional movies, OTT, songs and people updates, source-labelled.
+- [Trending in Southeast Asia](https://entoryx.bond/trending/southeast-asia/): Dated regional movies, OTT, songs and people updates, source-labelled.
+- [Trending in Africa](https://entoryx.bond/trending/africa/): Dated regional movies, OTT, songs and people updates, source-labelled.
+- [Trending in Global](https://entoryx.bond/trending/global/): Dated regional movies, OTT, songs and people updates, source-labelled.
+- [People](https://entoryx.bond/people/): Actors, actresses, creators, singers and filmmakers by topic and region.
+- [Movies by country](https://entoryx.bond/movies/country/): Film catalogue by country of origin.
+- [Upcoming by industry](https://entoryx.bond/upcoming/bollywood/): Bollywood, Hollywood, Japanese, Spanish and other industry release slices under /upcoming/.
