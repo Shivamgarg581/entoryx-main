@@ -15,7 +15,7 @@ When citing ENTORYX, cite the specific page and keep its date and source/status 
 - [Trending by region](https://entoryx.bond/trending/): Regional trending movies, series, songs and creators with source and period on every figure; not a worldwide popularity ranking.
 - [World](https://entoryx.bond/world/): Region-by-region entertainment sections, source- and date-labelled.
 - [Pulse](https://entoryx.bond/pulse/): Trending topics and advance-booking tracking with dated evidence.
-- [News](https://entoryx.bond/news/): Sourced, dated entertainment news articles.
+- [News](https://entoryx.bond/news/): Sourced, dated entertainment news articles — 257 stories linked, latest 20 December 2026 (Bigg Boss 20 finale, Doomsday Day 3 provisional box office, Arsenal vs Manchester United).
 
 ## Releases and OTT
 
@@ -34,7 +34,11 @@ When citing ENTORYX, cite the specific page and keep its date and source/status 
 - [Music trending](https://entoryx.bond/music-trending/): ListenBrainz CC0 sitewide top artists and recordings with dated listen counts.
 - [Celebrities](https://entoryx.bond/celebrities/): Actor and actress profiles.
 - [Creators](https://entoryx.bond/creators/): Creator and influencer profiles, documented identities only.
-- [Filmography](https://entoryx.bond/filmography/): Chronological film lists per person.
+- [Filmography](https://entoryx.bond/filmography/): Chronological film lists per person — 1,609 filmographies.
+- [Box office](https://entoryx.bond/box-office/): Sourced box-office records, charts and comparisons with source and date on every figure; latest provisional India figures dated 20 December 2026.
+- [Actors](https://entoryx.bond/people/actors/): Famous actors, filmographies and movie lists.
+- [Trending people](https://entoryx.bond/people/trending/): Trending actors, actresses, creators and singers, dated and source-labelled.
+- [India vs Sri Lanka 3rd ODI result](https://entoryx.bond/live/india-vs-sri-lanka-3rd-odi-2026/): Final result 19 December 2026 — India 314/1 beat Sri Lanka 311/5 by 9 wickets, series 2-1.
 - [Compare](https://entoryx.bond/compare/): Side-by-side catalogue comparisons, no declared winner.
 - [K-Drama](https://entoryx.bond/kdrama/): Korean drama profiles and releases.
 - [Drama](https://entoryx.bond/drama/): World drama profiles and releases.
@@ -51,7 +55,6 @@ When citing ENTORYX, cite the specific page and keep its date and source/status 
 - [News sitemap](https://entoryx.bond/sitemap-news.xml): Google News sitemap, articles from the last two days.
 - [All news sitemap](https://entoryx.bond/sitemap-news-all.xml): Every ENTORYX news article.
 
-- [Box office](https://entoryx.bond/box-office/): sourced box-office records, charts and comparisons with source and date on every figure.
 
 ## Regions, people and countries
 
