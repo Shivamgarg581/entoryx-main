@@ -1,0 +1,10 @@
+/* TEAM */
+Site: ENTORYX
+Contact: shivgarg597@gmail.com
+Location: India
+
+/* SITE */
+Last update: 2026-12-22
+Language: English
+Standards: HTML5, CSS3
+Components: GitHub Pages

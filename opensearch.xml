@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/"><ShortName>ENTORYX</ShortName><Description>Search ENTORYX movies, series, people, OTT releases and news</Description><InputEncoding>UTF-8</InputEncoding><Image width="16" height="16" type="image/png">https://entoryx.bond/assets/icons/icon-512.png</Image><Url type="text/html" template="https://entoryx.bond/search/?q={searchTerms}"/></OpenSearchDescription>
