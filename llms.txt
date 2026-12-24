@@ -15,7 +15,7 @@ When citing ENTORYX, cite the specific page and keep its date and source/status 
 - [Trending by region](https://entoryx.bond/trending/): Regional trending movies, series, songs and creators with source and period on every figure; not a worldwide popularity ranking.
 - [World](https://entoryx.bond/world/): Region-by-region entertainment sections, source- and date-labelled.
 - [Pulse](https://entoryx.bond/pulse/): Trending topics and advance-booking tracking with dated evidence.
-- [News](https://entoryx.bond/news/): Sourced, dated entertainment news articles — 279 stories linked, latest 22 December 2026 (King advance booking Rs 38.65 crore snapshot, Doomsday Day 4/Day 5 provisional both tracker sets, India vs Sri Lanka 1st T20I Rajkot preview, Police Police Season 2).
+- [News](https://entoryx.bond/news/): Sourced, dated entertainment news articles — latest 23 December 2026 (Silaa teaser, Synaptic Romance, India ODI squad for Zimbabwe, Mr. Barcode, King advance booking).
 
 ## Releases and OTT
 
@@ -35,7 +35,7 @@ When citing ENTORYX, cite the specific page and keep its date and source/status 
 - [Celebrities](https://entoryx.bond/celebrities/): Actor and actress profiles.
 - [Creators](https://entoryx.bond/creators/): Creator and influencer profiles, documented identities only.
 - [Filmography](https://entoryx.bond/filmography/): Chronological film lists per person — 1,609 filmographies.
-- [Box office](https://entoryx.bond/box-office/): Sourced box-office records, charts and comparisons with source and date on every figure; latest provisional India figures dated 22 December 2026 (Doomsday Day 5 provisional, both tracker sets; King advance snapshot).
+- [Box office](https://entoryx.bond/box-office/): Sourced box-office records, charts and comparisons with source and date on every figure; King Day 1 tracker and Doomsday provisional figures dated 24 December 2026.
 - [Actors](https://entoryx.bond/people/actors/): Famous actors, filmographies and movie lists.
 - [Trending people](https://entoryx.bond/people/trending/): Trending actors, actresses, creators and singers, dated and source-labelled.
 - [India vs Sri Lanka 3rd ODI result](https://entoryx.bond/live/india-vs-sri-lanka-3rd-odi-2026/): Final result 19 December 2026 — India 314/1 beat Sri Lanka 311/5 by 9 wickets, series 2-1.
