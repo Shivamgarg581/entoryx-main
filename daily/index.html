@@ -41,7 +41,7 @@ select,input{background:#15151f;color:var(--txt);border:1px solid var(--line);bo
 <div id="app"></div><h2>Next 7 days</h2><div id="week" class="grid"></div>
 <noscript><div class="big"><b>Dangal (2016)</b> — ₹2,070.30 Cr worldwide, rank #1. <a href="https://movies9.entoryx.bond/movie/dangal/">Open film page</a></div></noscript>
 <p class="foot">Box-office figures are the ranked worldwide totals held on <a href="/compare/">ENTORYX Compare</a> (source-labelled there, Sacnilk-researched). Release dates come from the <a href="/calendar/">ENTORYX Release Calendar</a> and can change. Your quiz scores, watchlist and predictions are stored only in this browser — no account, nothing uploaded.</p>
-</div><nav class="dock"><a href="/play/"><span>🎮</span>Play</a><a href="/quiz/"><span>🏆</span>Quiz</a><a href="/daily/" class=on><span>✨</span>Daily</a><a href="/watchlist/"><span>🔖</span>Watchlist</a><a href="/predict/"><span>🔮</span>Predict</a><a href="/timeline/"><span>🕰️</span>Timeline</a></nav>
+</div><nav class="dock"><a href="/play/"><span>🎮</span>Play</a><a href="/quiz/"><span>🏆</span>Quiz</a><a href="/daily/" class=on><span>✨</span>Daily</a><a href="/watchlist/"><span>🔖</span>Watchlist</a><a href="/predict/"><span>🔮</span>Predict</a><a href="/timeline/box-office/"><span>🕰️</span>Timeline</a></nav>
 <script>
 function shareTxt(t,u){u=u||location.href;if(navigator.share){navigator.share({title:document.title,text:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(t+' '+u).then(function(){alert('Copied — paste it anywhere to share.')})}}
 function wl(){try{return JSON.parse(localStorage.getItem('entoryx.watchlater.v1')||'[]')}catch(e){return[]}}
